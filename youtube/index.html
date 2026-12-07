@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>난임 영상 찾기</title>
+<meta name="description" content="난임 전문의 유튜브 영상(숏츠·라이브 Q&A·긴 영상)을 검색과 필터로 찾아보세요.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="title-row">
+    <a class="home" href="../" aria-label="홈">←</a>
+    <h1>난임 영상 찾기</h1>
+    <span id="count" class="count"></span>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="예) 착상 출혈, 프로기노바, AMH" autocomplete="off" enterkeyhint="search">
+  </div>
+  <div id="channels" class="row scroll"></div>
+  <div id="kinds" class="row tabs"></div>
+  <div id="cats" class="row scroll chips"></div>
+  <div class="row opts">
+    <select id="sort" aria-label="정렬">
+      <option value="default">기본순</option>
+      <option value="views">조회수순(숏츠)</option>
+      <option value="new">최신 라이브순</option>
+    </select>
+    <select id="minviews" aria-label="조회수 필터">
+      <option value="0">조회수 전체</option>
+      <option value="10000">1만 이상</option>
+      <option value="30000">3만 이상</option>
+      <option value="100000">10만 이상</option>
+    </select>
+    <label class="chk"><input id="favonly" type="checkbox"> ★만</label>
+    <label class="chk"><input id="hidelow" type="checkbox"> 정보 부족 숨김</label>
+  </div>
+</header>
+
+<main>
+  <p class="notice">요약은 자동 자막 기반이라 약 이름·수치에 오류가 있을 수 있으며, 출연 의사의 개인 의견(해당 날짜 기준)입니다. 진단·치료는 반드시 담당 의사와 상의하고 원본 영상을 확인하세요.</p>
+  <ul id="list" class="list"></ul>
+  <button id="more" class="more" hidden>더 보기</button>
+  <p id="empty" class="empty" hidden>조건에 맞는 영상이 없습니다.</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

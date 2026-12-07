@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>난임시술(시험관아기) 한 달 일정 시뮬레이터</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --accent: #eff6ff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #6366f1;
+      --chart-4: #9333ea;
+      --chart-5: #db2777;
+      --chart-6: #ea580c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #0f172a;
+        --card: #111827;
+        --sidebar: #1e293b;
+        --border: #273449;
+        --card-border: #273449;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #60a5fa;
+        --primary-foreground: #0b1120;
+        --secondary: #1e293b;
+        --secondary-foreground: #e2e8f0;
+        --accent: #1e293b;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #60a5fa;
+        --chart-2: #2dd4bf;
+        --chart-3: #818cf8;
+        --chart-4: #c084fc;
+        --chart-5: #f472b6;
+        --chart-6: #fb923c;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    }
+    .chip-period   { background: color-mix(in srgb, var(--error) 14%, transparent);   color: var(--error);   border: 1px solid color-mix(in srgb, var(--error) 35%, transparent); }
+    .chip-stim     { background: color-mix(in srgb, var(--chart-1) 14%, transparent); color: var(--chart-1); border: 1px solid color-mix(in srgb, var(--chart-1) 35%, transparent); }
+    .chip-visit    { background: color-mix(in srgb, var(--chart-2) 16%, transparent); color: var(--chart-2); border: 1px solid color-mix(in srgb, var(--chart-2) 40%, transparent); }
+    .chip-trigger  { background: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent); }
+    .chip-opu      { background: color-mix(in srgb, var(--chart-4) 18%, transparent); color: var(--chart-4); border: 1px solid color-mix(in srgb, var(--chart-4) 48%, transparent); }
+    .chip-culture  { background: color-mix(in srgb, var(--chart-3) 14%, transparent); color: var(--chart-3); border: 1px solid color-mix(in srgb, var(--chart-3) 35%, transparent); }
+    .chip-et       { background: color-mix(in srgb, var(--chart-5) 18%, transparent); color: var(--chart-5); border: 1px solid color-mix(in srgb, var(--chart-5) 48%, transparent); }
+    .chip-hcg      { background: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 48%, transparent); }
+    .chip-luteal   { background: color-mix(in srgb, var(--muted-foreground) 12%, transparent); color: var(--muted-foreground); border: 1px solid color-mix(in srgb, var(--muted-foreground) 25%, transparent); }
+
+    .day-cell {
+      min-height: 92px;
+      transition: border-color 0.15s ease, transform 0.12s ease, background-color 0.15s ease;
+    }
+    .day-cell:hover {
+      border-color: var(--primary);
+    }
+    .day-cell.selected {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      background: color-mix(in srgb, var(--primary) 8%, var(--card));
+    }
+    .day-cell.has-major {
+      background: color-mix(in srgb, var(--accent) 55%, var(--card));
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    input[type="date"], select {
+      color-scheme: light dark;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full chip-stim">시험관아기(IVF) 시뮬레이터</span>
+          <span class="text-xs text-[var(--muted-foreground)]">참고 영상: 시험관아기 시술 한 달 달력으로 한눈에 보기 (광주미래와희망 김동원 원장)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+          난임시술 한 달 일정 시뮬레이션
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          생리 시작일과 시술 옵션을 선택하면 첫 내원, 과배란 주사, 난자 채취, 배아 이식, 임신 확인 피검사까지의 예상 달력과 휴가·준비 일정을 한눈에 계산합니다.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btnCopySummary" type="button"
+          class="px-3 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer">
+          일정 텍스트 복사
+        </button>
+        <button id="btnDownloadIcs" type="button"
+          class="px-3 py-2 text-xs font-medium rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+          캘린더(.ics) 내보내기
+        </button>
+      </div>
+    </header>
+
+    <!-- Controls Card -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <h2 class="text-sm font-semibold text-[var(--foreground)]">시술 조건 설정</h2>
+        <div class="flex items-center gap-1.5 text-xs">
+          <span class="text-[var(--muted-foreground)]">빠른 시작일:</span>
+          <button type="button" data-quick-date="today" class="quick-date px-2 py-1 rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">오늘</button>
+          <button type="button" data-quick-date="nextMon" class="quick-date px-2 py-1 rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">다음 월요일</button>
+          <button type="button" data-quick-date="nextMonth1" class="quick-date px-2 py-1 rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">다음 달 1일</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 1. Cycle Day 1 -->
+        <div class="space-y-1.5">
+          <label for="cd1Date" class="block text-xs font-medium text-[var(--muted-foreground)]">
+            1. 생리 시작일 (1일차)
+          </label>
+          <input id="cd1Date" type="date"
+            class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+          <p class="text-xs text-[var(--muted-foreground)]">생리 시작 후 3일 이내 첫 내원 기준</p>
+        </div>
+
+        <!-- 2. First Visit Day -->
+        <div class="space-y-1.5">
+          <span class="block text-xs font-medium text-[var(--muted-foreground)]">
+            2. 첫 내원일 (주사 시작)
+          </span>
+          <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="첫 내원일 선택">
+            <button type="button" class="seg-btn first-visit-btn px-2.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-val="2" aria-pressed="true">생리 2일차</button>
+            <button type="button" class="seg-btn first-visit-btn px-2.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-val="3" aria-pressed="false">생리 3일차</button>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">초음파·피검사·자가주사 교육 (1~2시간)</p>
+        </div>
+
+        <!-- 3. Stimulation Duration -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="stimDays" class="text-xs font-medium text-[var(--muted-foreground)]">
+              3. 과배란 주사 기간
+            </label>
+            <span id="stimDaysLabel" class="text-xs font-semibold tabular-nums text-[var(--primary)]">10일 (영상 기준)</span>
+          </div>
+          <input id="stimDays" type="range" min="8" max="13" value="10"
+            class="w-full accent-[var(--primary)] cursor-pointer mt-1" />
+          <div class="flex justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
+            <span>8일(빠름)</span>
+            <span>10일(평균)</span>
+            <span>13일(천천히)</span>
+          </div>
+        </div>
+
+        <!-- 4. Transfer Mode -->
+        <div class="space-y-1.5">
+          <span class="block text-xs font-medium text-[var(--muted-foreground)]">
+            4. 배아 이식 방식
+          </span>
+          <div class="grid grid-cols-3 gap-1" role="group" aria-label="이식 방식 선택">
+            <button type="button" class="seg-btn transfer-btn px-2 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-val="fresh3" aria-pressed="true">신선 3일</button>
+            <button type="button" class="seg-btn transfer-btn px-2 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-val="fresh5" aria-pressed="false">신선 5일</button>
+            <button type="button" class="seg-btn transfer-btn px-2 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-val="freeze" aria-pressed="false">전배아 동결</button>
+          </div>
+          <p id="transferHint" class="text-xs text-[var(--muted-foreground)]">채취 후 3일 배양 이식 → 채취+14일 피검사</p>
+        </div>
+      </div>
+
+      <!-- Optional fine-tuning row -->
+      <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2 cursor-pointer text-[var(--foreground)]">
+            <input id="showLuteal" type="checkbox" checked class="accent-[var(--primary)]" />
+            <span>황체기 약물(질정 등) 일정 표시</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer text-[var(--foreground)]">
+            <input id="showWeekendAlert" type="checkbox" checked class="accent-[var(--primary)]" />
+            <span>주말 겹침 알림 표시</span>
+          </label>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="hcgMode" class="text-[var(--muted-foreground)]">1차 피검사 기준:</label>
+          <select id="hcgMode" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs">
+            <option value="opu14" selected>채취 후 14일차 (가장 일반적)</option>
+            <option value="et10">이식 후 10일차</option>
+            <option value="et12">이식 후 12일차</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Summary Strip -->
+    <section id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-5 gap-3"></section>
+
+    <!-- Weekend / Schedule Notice Banner -->
+    <div id="alertBanner" class="hidden rounded-xl p-3.5 text-xs flex items-start gap-2.5 chip-trigger"></div>
+
+    <!-- Main View Tabs -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex flex-wrap gap-1.5" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="calendar"
+          class="tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+          한 달 달력으로 보기
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="timeline"
+          class="tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+          단계별 타임라인 &amp; 체크리스트
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="work"
+          class="tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+          직장·휴가 &amp; 배우자 일정
+        </button>
+      </div>
+
+      <!-- Legend -->
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="px-2 py-0.5 rounded-full chip-period">생리시작</span>
+        <span class="px-2 py-0.5 rounded-full chip-visit">병원내원</span>
+        <span class="px-2 py-0.5 rounded-full chip-stim">과배란주사</span>
+        <span class="px-2 py-0.5 rounded-full chip-trigger">성숙주사(밤)</span>
+        <span class="px-2 py-0.5 rounded-full chip-opu">난자채취</span>
+        <span class="px-2 py-0.5 rounded-full chip-et">배아이식</span>
+        <span class="px-2 py-0.5 rounded-full chip-hcg">임신피검사</span>
+      </div>
+    </div>
+
+    <!-- TAB 1: Calendar + Day Detail Panel -->
+    <section id="tab-calendar" class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+      <div id="calendarsContainer" class="xl:col-span-8 space-y-4"></div>
+
+      <!-- Sticky Day Detail Inspector -->
+      <aside class="xl:col-span-4 xl:sticky xl:top-4 space-y-4">
+        <div id="dayDetailCard" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4"></div>
+
+        <!-- Doctor's Key Tips Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h3 class="text-xs font-semibold text-[var(--foreground)]">영상 속 핵심 당부사항</h3>
+          <ul class="space-y-2 text-xs text-[var(--muted-foreground)] list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">시간 엄수:</strong> 특히 난자 채취 전 밤에 맞는 최종 성숙 주사는 36시간 뒤 채취 타이밍과 직결되므로 지정 시간을 정확히 지켜야 합니다.</li>
+            <li><strong class="text-[var(--foreground)]">채취 당일 금식 &amp; 동행:</strong> 수면마취 전 금식이 필요하며, 당일 배우자의 정액 채취 및 귀가 동행이 필요합니다.</li>
+            <li><strong class="text-[var(--foreground)]">이식 후 과도한 절대안정 불필요:</strong> 무조건 오래 누워있을 필요 없이 의료진 안내에 따라 귀가하고 일상 컨디션을 유지하세요.</li>
+            <li><strong class="text-[var(--foreground)]">일정 변동 가능성:</strong> 난포 성장 속도에 따라 주사 일수·내원 횟수·이식 여부는 중간 진찰에서 유동적으로 조정됩니다.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TAB 2: Timeline & Checklist -->
+    <section id="tab-timeline" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-[var(--foreground)]">단계별 시술 타임라인</h2>
+          <span id="timelineSpan" class="text-xs text-[var(--muted-foreground)]"></span>
+        </div>
+        <div id="timelineList" class="space-y-3"></div>
+      </div>
+
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-[var(--foreground)]">준비 체크리스트</h2>
+          <span id="checklistProgress" class="text-xs font-medium text-[var(--primary)]">0 / 0 완료</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">진행하면서 체크해 보세요. (현재 화면 세션 동안 유지됩니다)</p>
+        <div id="checklistItems" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Work, Leave & Partner Schedule -->
+    <section id="tab-work" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="workSummaryCards"></div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-sm font-semibold text-[var(--foreground)]">병원 내원 &amp; 휴가 계획표</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 pr-3 font-medium">날짜 (요일)</th>
+                <th class="py-2.5 pr-3 font-medium">주기</th>
+                <th class="py-2.5 pr-3 font-medium">일정</th>
+                <th class="py-2.5 pr-3 font-medium">예상 소요</th>
+                <th class="py-2.5 pr-3 font-medium">휴가/근무 권장</th>
+                <th class="py-2.5 font-medium">배우자 동행</th>
+              </tr>
+            </thead>
+            <tbody id="workTableBody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] space-y-1.5">
+        <p class="font-semibold text-[var(--foreground)]">참고: 난임치료휴가 안내 (근로기준법)</p>
+        <p>난임치료(인공수정·체외수정 등)를 받는 근로자는 연간 최대 6일(유급 2일 + 무급 4일)의 난임치료휴가를 신청할 수 있습니다. 난자 채취일과 배아 이식일에 우선 활용하고, 짧은 초음파·피검사 진찰일은 오전 반차나 유연근무를 활용하는 경우가 많습니다. (회사 내부 규정 및 증빙서류 발급 여부는 사전 확인 권장)</p>
+      </div>
+    </section>
+
+    <!-- Medical Disclaimer Footer -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <span>※ 본 시뮬레이터는 일반적인 시험관아기(신선/동결) 단기 요법 흐름을 이해하기 위한 참고 도구입니다. 정확한 주사 시간·금식 시간·내원일은 반드시 담당 병원의 개인별 일정표를 따르세요.</span>
+      <span id="toastMsg" class="font-semibold text-[var(--success)] shrink-0"></span>
+    </footer>
+  </div>
+
+  <script>
+    const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+    function toDateInputValue(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseLocalDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDays(date, n) {
+      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      d.setDate(d.getDate() + n);
+      return d;
+    }
+
+    function fmtKey(date) {
+      return toDateInputValue(date);
+    }
+
+    function fmtKo(date) {
+      return `${date.getMonth() + 1}월 ${date.getDate()}일 (${WEEKDAYS[date.getDay()]})`;
+    }
+
+    function fmtFullKo(date) {
+      return `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${date.getDate()}일 (${WEEKDAYS[date.getDay()]})`;
+    }
+
+    function diffDays(a, b) {
+      const utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+      const utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+      return Math.round((utcB - utcA) / 86400000);
+    }
+
+    const state = {
+      cd1: toDateInputValue(new Date()),
+      firstVisitCd: 2,
+      stimDays: 10,
+      transferMode: 'fresh3',
+      hcgMode: 'opu14',
+      showLuteal: true,
+      showWeekendAlert: true,
+      selectedDateKey: null,
+      activeTab: 'calendar',
+      checkedIds: new Set()
+    };
+
+    function buildSchedule() {
+      const cd1 = parseLocalDate(state.cd1);
+      const firstVisitOffset = state.firstVisitCd - 1;
+      const firstVisitDate = addDays(cd1, firstVisitOffset);
+
+      const stimStart = firstVisitDate;
+      const triggerDate = addDays(stimStart, state.stimDays - 1);
+      const preOpuDate = addDays(triggerDate, 1);
+      const opuDate = addDays(triggerDate, 2);
+
+      const stimVisitOffsets = new Set([0, state.stimDays - 1]);
+      if (state.stimDays <= 8) {
+        stimVisitOffsets.add(3);
+        stimVisitOffsets.add(5);
+      } else if (state.stimDays === 9) {
+        stimVisitOffsets.add(4);
+        stimVisitOffsets.add(6);
+        stimVisitOffsets.add(7);
+      } else if (state.stimDays === 10) {
+        stimVisitOffsets.add(4);
+        stimVisitOffsets.add(6);
+        stimVisitOffsets.add(8);
+      } else if (state.stimDays === 11) {
+        stimVisitOffsets.add(4);
+        stimVisitOffsets.add(7);
+        stimVisitOffsets.add(9);
+      } else {
+        stimVisitOffsets.add(4);
+        stimVisitOffsets.add(7);
+        stimVisitOffsets.add(9);
+        stimVisitOffsets.add(state.stimDays - 2);
+      }
+
+      const antagStartIdx = Math.max(4, Math.floor(state.stimDays / 2));
+
+      let etDate = null;
+      let hcg1Date = null;
+      let hcg2Date = null;
+      let nextPeriodEst = null;
+      let fetWindowStart = null;
+      let fetWindowEnd = null;
+
+      if (state.transferMode === 'fresh3' || state.transferMode === 'fresh5') {
+        const cultureDays = state.transferMode === 'fresh3' ? 3 : 5;
+        etDate = addDays(opuDate, cultureDays);
+        if (state.hcgMode === 'opu14') {
+          hcg1Date = addDays(opuDate, 14);
+        } else if (state.hcgMode === 'et10') {
+          hcg1Date = addDays(etDate, 10);
+        } else {
+          hcg1Date = addDays(etDate, 12);
+        }
+        hcg2Date = addDays(hcg1Date, 2);
+      } else {
+        nextPeriodEst = addDays(opuDate, 12);
+        fetWindowStart = addDays(nextPeriodEst, 17);
+        fetWindowEnd = addDays(nextPeriodEst, 21);
+      }
+
+      const endDate = hcg2Date || addDays(opuDate, 14);
+
+      const dayMap = new Map();
+      function addEvent(date, ev) {
+        const key = fmtKey(date);
+        if (!dayMap.has(key)) dayMap.set(key, []);
+        dayMap.get(key).push(ev);
+      }
+
+      addEvent(cd1, {
+        type: 'period',
+        chipClass: 'chip-period',
+        short: '생리 시작',
+        title: '생리 시작 (주기 1일차)',
+        isVisit: false,
+        major: true,
+        leave: '정상 근무',
+        partner: '불필요',
+        duration: '-',
+        desc: '시험관 주기의 기준일입니다. 생리가 시작되면 병원에 연락해 생리 2~3일차 첫 내원 예약을 잡습니다.',
+        tips: ['생리 시작일(붉은 출혈이 본격 시작된 날)을 기록해 두세요.', '오후 늦게 시작됐다면 다음 날을 1일차로 볼지 병원에 확인하세요.']
+      });
+
+      for (let i = 0; i < state.stimDays; i++) {
+        const d = addDays(stimStart, i);
+        const dayNum = i + 1;
+        const isFirst = i === 0;
+        const isTrigger = i === state.stimDays - 1;
+        const isVisit = stimVisitOffsets.has(i);
+        const hasAntag = i >= antagStartIdx && !isTrigger;
+
+        if (isFirst) {
+          addEvent(d, {
+            type: 'visit',
+            chipClass: 'chip-visit',
+            short: '첫 내원·주사교육',
+            title: `첫 내원 및 과배란 시작 (주사 1일차)`,
+            isVisit: true,
+            major: true,
+            leave: '오전/오후 반차 권장',
+            partner: '선택(동의서 확인)',
+            duration: '약 1~2시간',
+            desc: '초음파·호르몬 혈액검사(E2, LH, FSH, 빈혈 등)로 난소 상태를 확인하고 시술 동의서 작성 및 자가주사 교육을 받은 뒤 과배란 주사를 시작합니다.',
+            tips: ['신분증·혼인관계증명서/난임지원결정통지서 등 병원 안내 서류를 챙기세요.', '매일 일정한 시간에 주사 맞을 수 있는 시간대를 미리 정해 두세요.']
+          });
+        } else if (isTrigger) {
+          addEvent(d, {
+            type: 'visit',
+            chipClass: 'chip-visit',
+            short: '최종 진찰(채취확정)',
+            title: `최종 난포 진찰 (주사 ${dayNum}일차)`,
+            isVisit: true,
+            major: false,
+            leave: '반차 / 잠깐 외출',
+            partner: '불필요',
+            duration: '약 30~60분',
+            desc: '난포 크기(보통 18~20mm 이상)와 호르몬 수치를 최종 확인하고 난자 채취 일시 및 성숙 주사(트리거) 투여 시각을 확정합니다.',
+            tips: ['성숙 주사 투여 시각(보통 당일 밤)과 채취일 금식 시작 시각을 꼭 메모하세요.']
+          });
+          addEvent(d, {
+            type: 'trigger',
+            chipClass: 'chip-trigger',
+            short: '성숙주사(밤)',
+            title: '난포 최종 성숙 주사 (트리거) 투여',
+            isVisit: false,
+            major: true,
+            leave: '-',
+            partner: '불필요',
+            duration: '지정 시각 엄수',
+            desc: '난자를 최종 성숙시키고 채취 시점에 맞추기 위한 주사(오비드렐·데카펩틸 등)를 병원이 지정한 밤 시간에 정확히 투여합니다.',
+            tips: ['알람을 2~3개 맞춰두고 지정된 시간(오차 최소화)에 정확히 맞으세요.', '이 주사 투여 후 약 34~36시간 뒤에 난자 채취가 진행됩니다.']
+          });
+        } else {
+          if (isVisit) {
+            addEvent(d, {
+              type: 'visit',
+              chipClass: 'chip-visit',
+              short: '초음파·피검사',
+              title: `중간 진찰 (과배란 ${dayNum}일차)`,
+              isVisit: true,
+              major: false,
+              leave: '잠깐 외출 / 반차',
+              partner: '불필요',
+              duration: '약 30~50분',
+              desc: '질초음파로 난포 개수와 성장 속도를 확인하고 호르몬 피검사 결과에 따라 주사 용량이나 조기배란 억제 주사 추가 여부를 결정합니다.',
+              tips: ['복부 팽만감이 서서히 생길 수 있으니 무리한 운동은 피하세요.']
+            });
+          }
+          addEvent(d, {
+            type: 'stim',
+            chipClass: 'chip-stim',
+            short: hasAntag ? `주사 ${dayNum}일(+억제)` : `과배란주사 ${dayNum}일`,
+            title: `과배란 자가주사 ${dayNum}일차${hasAntag ? ' + 조기배란 억제 주사' : ''}`,
+            isVisit: false,
+            major: false,
+            leave: '정상 근무',
+            partner: '불필요',
+            duration: '약 5~10분',
+            desc: hasAntag
+              ? '매일 정해진 시간에 과배란 주사를 맞고, 난포가 채취 전에 미리 터지지 않도록 조기배란 억제 주사를 함께 투여하는 시기입니다.'
+              : '여러 개의 건강한 난자를 키우기 위해 매일 일정한 시간에 복부 피하주사를 투여합니다.',
+            tips: ['주사 부위는 매일 조금씩 위치를 바꿔가며(배꼽 좌우) 맞아 멍을 줄이세요.']
+          });
+        }
+      }
+
+      addEvent(preOpuDate, {
+        type: 'culture',
+        chipClass: 'chip-luteal',
+        short: '채취 전날·금식준비',
+        title: '난자 채취 전날 (주사 휴식 & 밤부터 금식)',
+        isVisit: false,
+        major: false,
+        leave: '정상 근무 (컨디션 관리)',
+        partner: '금욕 기간 확인',
+        duration: '-',
+        desc: '보통 과배란 주사를 쉬는 날입니다. 다음 날 아침 수면마취 난자 채취를 위해 병원 안내 시각(보통 자정)부터 물 포함 금식을 시작합니다.',
+        tips: ['매니큐어·젤네일·액세서리는 미리 제거하고 편한 복장을 준비하세요.', '난소가 많이 커져 있으므로 격렬한 운동이나 성관계는 피하세요.']
+      });
+
+      addEvent(opuDate, {
+        type: 'opu',
+        chipClass: 'chip-opu',
+        short: '난자 채취 (OPU)',
+        title: '난자 채취 및 정자 채취·수정',
+        isVisit: true,
+        major: true,
+        leave: '종일 휴가 권장 (난임휴가)',
+        partner: '필수 (정액 채취·귀가 동행)',
+        duration: '약 2~3시간 (시술 5~10분 + 회복 1시간)',
+        desc: '성숙 주사 후 약 36시간 뒤 아침, 금식 상태로 내원해 수면마취 하에 질초음파로 난자를 채취합니다. 당일 배우자의 정액 채취 및 수정이 함께 이루어집니다.',
+        tips: ['수면마취 후 직접 운전은 금지되므로 반드시 보호자 동행 또는 대중교통을 이용하세요.', '채취 후 복통·소량 출혈이 있을 수 있으며, 이온음료·단백질 위주 식사와 충분한 휴식이 도움이 됩니다.']
+      });
+
+      if (state.transferMode !== 'freeze') {
+        const cultureDays = state.transferMode === 'fresh3' ? 3 : 5;
+        for (let c = 1; c < cultureDays; c++) {
+          const cd = addDays(opuDate, c);
+          addEvent(cd, {
+            type: 'culture',
+            chipClass: 'chip-culture',
+            short: `배아 배양 ${c}일차`,
+            title: `수정란 배양 ${c}일차${c === 1 ? ' (수정 결과 안내)' : ''}`,
+            isVisit: false,
+            major: false,
+            leave: '정상 근무',
+            partner: '불필요',
+            duration: '-',
+            desc: c === 1
+              ? '배양실에서 성숙 난자 수와 정상 수정 결과를 전화·문자로 안내받는 날입니다. 처방받은 황체기 약물(질정·항생제 등)을 복용/사용합니다.'
+              : `수정된 배아가 배양기에서 분열하며 자라는 시기입니다 (${cultureDays}일 배양 이식 예정).`,
+            tips: ['처방된 황체호르몬 질정/약물과 채취 후 항생제를 빠짐없이 챙기세요.']
+          });
+        }
+
+        addEvent(etDate, {
+          type: 'et',
+          chipClass: 'chip-et',
+          short: `배아 이식 (${cultureDays}일)`,
+          title: `신선 배아 이식 (${cultureDays}일 배양)`,
+          isVisit: true,
+          major: true,
+          leave: '반차 또는 종일 휴가 권장',
+          partner: '선택 (심리적 지지)',
+          duration: '약 1~1.5시간 (시술 10분 내외)',
+          desc: `${cultureDays}일간 잘 자란 배아를 가는 관(카테터)으로 자궁 내에 이식합니다. 보통 마취 없이 통증이 거의 없으며, 이식 후 짧은 안정 뒤 귀가합니다.`,
+          tips: ['복부초음파를 보며 이식하는 경우 방광을 약간 채워 오라는 안내가 있을 수 있습니다.', '영상 안내처럼 무조건 오래 누워 있을 필요는 없으며, 무리하지 않는 선에서 일상생활이 가능합니다.']
+        });
+
+        const lutealDays = diffDays(etDate, hcg1Date) - 1;
+        if (state.showLuteal) {
+          for (let l = 1; l <= lutealDays; l++) {
+            const ld = addDays(etDate, l);
+            addEvent(ld, {
+              type: 'luteal',
+              chipClass: 'chip-luteal',
+              short: `착상·황체기 +${l}`,
+              title: `황체기 유지 (이식 후 ${l}일차)`,
+              isVisit: false,
+              major: false,
+              leave: '정상 근무',
+              partner: '불필요',
+              duration: '-',
+              desc: '자궁 내막을 안정시키고 착상을 돕기 위해 처방받은 프로게스테론(질정·주사·경구약)을 매일 규칙적으로 투여하는 시기입니다.',
+              tips: ['증상 놀이나 이른 임테기 결과에 너무 흔들리지 마세요. (멘탈 관리가 가장 중요!)']
+            });
+          }
+        }
+
+        const dAfterEt = diffDays(etDate, hcg1Date);
+        const dAfterOpu = diffDays(opuDate, hcg1Date);
+        addEvent(hcg1Date, {
+          type: 'hcg',
+          chipClass: 'chip-hcg',
+          short: '1차 임신 피검사',
+          title: `1차 임신 확인 피검사 (이식+${dAfterEt}일 / 채취+${dAfterOpu}일)`,
+          isVisit: true,
+          major: true,
+          leave: '잠깐 외출 / 반차',
+          partner: '선택',
+          duration: '약 20~30분 (결과 당일 문자/전화)',
+          desc: '혈액 내 β-hCG 수치를 측정하여 착상 및 임신 여부를 공식 확인하는 날입니다.',
+          tips: ['피검사 전까지 처방받은 황체호르몬 약물을 임의로 중단하지 마세요.']
+        });
+
+        addEvent(hcg2Date, {
+          type: 'hcg',
+          chipClass: 'chip-hcg',
+          short: '2차 피검사(더블링)',
+          title: '2차 피검사 (수치 상승 확인)',
+          isVisit: true,
+          major: false,
+          leave: '잠깐 외출',
+          partner: '불필요',
+          duration: '약 20~30분',
+          desc: '1차 양성 시 약 48시간 뒤 β-hCG 수치가 안정적으로 상승(더블링)하는지 확인합니다.',
+          tips: ['안정적으로 상승하면 이후 아기집 확인 초음파 일정으로 이어집니다.']
+        });
+      } else {
+        for (let c = 1; c <= 5; c++) {
+          const cd = addDays(opuDate, c);
+          addEvent(cd, {
+            type: 'culture',
+            chipClass: 'chip-culture',
+            short: c === 5 ? '배아 동결 완료' : `배양 ${c}일차`,
+            title: c === 5 ? '배아 배양 완료 및 동결 보존' : `수정란 배양 ${c}일차${c === 1 ? ' (수정 결과 안내)' : ''}`,
+            isVisit: false,
+            major: c === 5,
+            leave: '정상 근무',
+            partner: '불필요',
+            duration: '-',
+            desc: c === 5
+              ? '이번 주기에는 자궁 내막 회복 및 난소과자극증후군(OHSS) 예방을 위해 배아를 모두 동결 보존합니다.'
+              : '배양실에서 배아를 키우며 동결 대상 배아 개수와 등급을 확인합니다.',
+            tips: ['난자 수가 많았거나 복부 팽만이 심하면 수분·단백질 섭취와 체중 변화 체크가 중요합니다.']
+          });
+        }
+
+        addEvent(nextPeriodEst, {
+          type: 'period',
+          chipClass: 'chip-period',
+          short: '다음 생리 예상',
+          title: '채취 후 다음 생리 예정 (동결이식 준비 시작)',
+          isVisit: false,
+          major: true,
+          leave: '정상 근무',
+          partner: '불필요',
+          duration: '-',
+          desc: '전배아 동결 시 보통 채취 후 10~14일 전후로 다음 생리가 시작됩니다. 생리 2~3일차에 내원하여 동결배아 이식(FET) 내막 준비를 시작합니다.',
+          tips: [`예상 동결배아 이식(FET) 시기: ${fmtKo(fetWindowStart)} ~ ${fmtKo(fetWindowEnd)} 전후 (자연주기/인공주기에 따라 변동)`]
+        });
+      }
+
+      const visits = [];
+      const sortedKeys = Array.from(dayMap.keys()).sort();
+      for (const k of sortedKeys) {
+        const evs = dayMap.get(k);
+        for (const ev of evs) {
+          if (ev.isVisit) {
+            visits.push({ date: parseLocalDate(k), key: k, cd: diffDays(cd1, parseLocalDate(k)) + 1, ...ev });
+          }
+        }
+      }
+
+      const weekendWarnings = [];
+      if (opuDate.getDay() === 0 || opuDate.getDay() === 6) {
+        weekendWarnings.push(`난자 채취 예정일(${fmtKo(opuDate)})이 주말입니다.`);
+      }
+      if (etDate && (etDate.getDay() === 0 || etDate.getDay() === 6)) {
+        weekendWarnings.push(`배아 이식 예정일(${fmtKo(etDate)})이 주말입니다.`);
+      }
+      if (firstVisitDate.getDay() === 0) {
+        weekendWarnings.push(`첫 내원 예정일(${fmtKo(firstVisitDate)})이 일요일입니다.`);
+      }
+
+      return {
+        cd1, firstVisitDate, stimStart, triggerDate, preOpuDate, opuDate,
+        etDate, hcg1Date, hcg2Date, nextPeriodEst, fetWindowStart, fetWindowEnd,
+        endDate, dayMap, visits, weekendWarnings,
+        totalSpanDays: diffDays(cd1, hcg1Date || nextPeriodEst) + 1
+      };
+    }
+
+    function renderKPIs(sch) {
+      const kpiEl = document.getElementById('kpiGrid');
+      const cards = [
+        {
+          label: '첫 내원 · 주사 시작',
+          val: fmtKo(sch.firstVisitDate),
+          sub: `생리 ${state.firstVisitCd}일차 · 주사 ${state.stimDays}일간`,
+          badgeClass: 'chip-visit'
+        },
+        {
+          label: '난자 채취 예정일',
+          val: fmtKo(sch.opuDate),
+          sub: `성숙주사(${fmtKo(sch.triggerDate)} 밤) 36시간 후`,
+          badgeClass: 'chip-opu'
+        },
+        state.transferMode !== 'freeze'
+          ? {
+              label: `배아 이식 (${state.transferMode === 'fresh3' ? '3일' : '5일'} 배양)`,
+              val: fmtKo(sch.etDate),
+              sub: `채취 후 +${state.transferMode === 'fresh3' ? 3 : 5}일차`,
+              badgeClass: 'chip-et'
+            }
+          : {
+              label: '전배아 동결 → 다음 생리',
+              val: fmtKo(sch.nextPeriodEst),
+              sub: `동결이식 예상: ${fmtKo(sch.fetWindowStart)}~`,
+              badgeClass: 'chip-period'
+            },
+        state.transferMode !== 'freeze'
+          ? {
+              label: '1차 임신 확인 피검사',
+              val: fmtKo(sch.hcg1Date),
+              sub: `시작부터 총 ${sch.totalSpanDays}일 소요`,
+              badgeClass: 'chip-hcg'
+            }
+          : {
+              label: '배양·동결 완료',
+              val: fmtKo(addDays(sch.opuDate, 5)),
+              sub: `채취 후 회복 및 다음 주기 준비`,
+              badgeClass: 'chip-culture'
+            },
+        {
+          label: '예상 병원 내원 횟수',
+          val: `총 ${sch.visits.length}회`,
+          sub: state.transferMode !== 'freeze'
+            ? '휴가 권장 2일 (채취·이식)'
+            : '휴가 권장 1일 (채취일)',
+          badgeClass: 'chip-stim'
+        }
+      ];
+
+      kpiEl.innerHTML = cards.map(c => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">${c.label}</span>
+            <span class="w-2.5 h-2.5 rounded-full ${c.badgeClass}"></span>
+          </div>
+          <div class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] tabular-nums">${c.val}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${c.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAlert(sch) {
+      const banner = document.getElementById('alertBanner');
+      if (state.showWeekendAlert && sch.weekendWarnings.length > 0) {
+        banner.classList.remove('hidden');
+        banner.innerHTML = `
+          <span class="font-bold shrink-0">주말 안내</span>
+          <div>
+            <strong>${sch.weekendWarnings.join(' ')}</strong>
+            실제 난임 전문 병원은 토요일/공휴일 시술을 진행하거나, 난포 성장 속도에 맞춰 주사 기간을 1~2일 조절해 일정을 맞춥니다. 슬라이더(과배란 주사 기간)나 첫 내원일(2일차/3일차)을 바꿔 비교해 보세요.
+          </div>
+        `;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function getMonthsToRender(startDate, endDate) {
+      const months = [];
+      let cur = new Date(startDate.getFullYear(), startDate.getMonth(), 1);
+      const last = new Date(endDate.getFullYear(), endDate.getMonth(), 1);
+      while (cur <= last) {
+        months.push({ year: cur.getFullYear(), month: cur.getMonth() });
+        cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1);
+      }
+      return months;
+    }
+
+    function renderCalendars(sch) {
+      const container = document.getElementById('calendarsContainer');
+      const months = getMonthsToRender(sch.cd1, sch.endDate);
+
+      container.innerHTML = months.map(({ year, month }) => {
+        const firstOfMonth = new Date(year, month, 1);
+        const lastOfMonth = new Date(year, month + 1, 0);
+        const startPad = firstOfMonth.getDay();
+        const totalDays = lastOfMonth.getDate();
+
+        let cellsHtml = '';
+        for (let p = 0; p < startPad; p++) {
+          cellsHtml += `<div class="rounded-lg border border-transparent p-1.5 min-h-[76px] opacity-30"></div>`;
+        }
+
+        for (let d = 1; d <= totalDays; d++) {
+          const cur = new Date(year, month, d);
+          const key = fmtKey(cur);
+          const evs = sch.dayMap.get(key) || [];
+          const cd = diffDays(sch.cd1, cur) + 1;
+          const inCycle = cur >= sch.cd1 && cur <= sch.endDate;
+          const isSelected = state.selectedDateKey === key;
+          const hasMajor = evs.some(e => e.major);
+          const hasVisit = evs.some(e => e.isVisit);
+          const dow = cur.getDay();
+
+          const dateNumClass = dow === 0
+            ? 'text-[var(--error)]'
+            : dow === 6
+              ? 'text-[var(--chart-1)]'
+              : 'text-[var(--foreground)]';
+
+          const chips = evs.slice(0, 2).map(ev => `
+            <div class="text-xs leading-tight px-1.5 py-0.5 rounded truncate font-medium ${ev.chipClass}" title="${ev.title}">
+              ${ev.short}
+            </div>
+          `).join('');
+
+          const extra = evs.length > 2
+            ? `<div class="text-xs text-[var(--muted-foreground)]">+${evs.length - 2}</div>`
+            : '';
+
+          cellsHtml += `
+            <button type="button" data-date-key="${key}"
+              class="day-cell text-left rounded-lg border border-[var(--border)] bg-[var(--card)] p-1.5 flex flex-col justify-between gap-1 cursor-pointer ${isSelected ? 'selected' : ''} ${hasMajor ? 'has-major' : ''}">
+              <div class="flex items-center justify-between w-full">
+                <span class="text-xs font-semibold tabular-nums ${dateNumClass}">${d}</span>
+                <div class="flex items-center gap-1">
+                  ${hasVisit ? `<span class="text-xs font-bold text-[var(--chart-2)]" title="병원 내원일">병</span>` : ''}
+                  ${inCycle ? `<span class="text-xs text-[var(--muted-foreground)] tabular-nums">D${cd}</span>` : ''}
+                </div>
+              </div>
+              <div class="space-y-1 w-full">
+                ${chips}
+                ${extra}
+              </div>
+            </button>
+          `;
+        }
+
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">${year}년 ${month + 1}월</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">날짜를 클릭하면 우측에서 상세 안내를 확인할 수 있습니다 (표시: 병 = 내원일)</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-medium text-[var(--muted-foreground)]">
+              <div class="text-[var(--error)]">일</div>
+              <div>월</div>
+              <div>화</div>
+              <div>수</div>
+              <div>목</div>
+              <div>금</div>
+              <div class="text-[var(--chart-1)]">토</div>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5">
+              ${cellsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-date-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDateKey = btn.dataset.dateKey;
+          renderCalendars(sch);
+          renderDayDetail(sch);
+        });
+      });
+    }
+
+    function renderDayDetail(sch) {
+      const el = document.getElementById('dayDetailCard');
+      const key = state.selectedDateKey || fmtKey(sch.opuDate);
+      const date = parseLocalDate(key);
+      const cd = diffDays(sch.cd1, date) + 1;
+      const evs = sch.dayMap.get(key) || [];
+
+      if (evs.length === 0) {
+        el.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">${fmtFullKo(date)}</h3>
+              ${cd >= 1 ? `<span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">주기 ${cd}일차</span>` : ''}
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">이 날짜에는 예정된 시술·내원 이벤트가 없습니다. 달력에서 색상이 표시된 날짜를 클릭해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const evCards = evs.map(ev => `
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${ev.chipClass}">${ev.short}</span>
+            ${ev.isVisit ? `<span class="text-xs font-semibold text-[var(--chart-2)]">병원 내원 필요</span>` : `<span class="text-xs text-[var(--muted-foreground)]">자가 관리/대기</span>`}
+          </div>
+          <h4 class="text-sm font-bold text-[var(--foreground)]">${ev.title}</h4>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${ev.desc}</p>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--border)] text-xs">
+            <div>
+              <span class="text-[var(--muted-foreground)] block">예상 소요</span>
+              <span class="font-medium text-[var(--foreground)]">${ev.duration}</span>
+            </div>
+            <div>
+              <span class="text-[var(--muted-foreground)] block">근무/휴가</span>
+              <span class="font-medium text-[var(--foreground)]">${ev.leave}</span>
+            </div>
+            <div class="col-span-2">
+              <span class="text-[var(--muted-foreground)] block">배우자 동행</span>
+              <span class="font-medium text-[var(--foreground)]">${ev.partner}</span>
+            </div>
+          </div>
+          ${ev.tips && ev.tips.length ? `
+            <div class="pt-2 border-t border-[var(--border)] space-y-1">
+              <div class="text-xs font-semibold text-[var(--foreground)]">준비 및 주의사항</div>
+              <ul class="list-disc pl-4 space-y-1 text-xs text-[var(--muted-foreground)]">
+                ${ev.tips.map(t => `<li>${t}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">선택한 날짜 상세</div>
+            <h3 class="text-base font-bold text-[var(--foreground)]">${fmtFullKo(date)}</h3>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] tabular-nums">
+            생리 ${cd}일차
+          </span>
+        </div>
+        <div class="space-y-3">${evCards}</div>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" class="jump-btn px-2 py-1 text-xs rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer" data-jump="${fmtKey(sch.firstVisitDate)}">첫 내원</button>
+          <button type="button" class="jump-btn px-2 py-1 text-xs rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer" data-jump="${fmtKey(sch.triggerDate)}">성숙주사</button>
+          <button type="button" class="jump-btn px-2 py-1 text-xs rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer" data-jump="${fmtKey(sch.opuDate)}">난자채취</button>
+          ${sch.etDate ? `<button type="button" class="jump-btn px-2 py-1 text-xs rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer" data-jump="${fmtKey(sch.etDate)}">배아이식</button>` : ''}
+          ${sch.hcg1Date ? `<button type="button" class="jump-btn px-2 py-1 text-xs rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer" data-jump="${fmtKey(sch.hcg1Date)}">1차 피검사</button>` : ''}
+        </div>
+      `;
+
+      el.querySelectorAll('.jump-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.selectedDateKey = b.dataset.jump;
+          renderCalendars(sch);
+          renderDayDetail(sch);
+        });
+      });
+    }
+
+    function renderTimelineAndChecklist(sch) {
+      document.getElementById('timelineSpan').textContent =
+        `${fmtKo(sch.cd1)} ~ ${fmtKo(sch.hcg1Date || sch.nextPeriodEst)} (약 ${sch.totalSpanDays}일)`;
+
+      const steps = [
+        {
+          step: 'STEP 1',
+          title: '생리 시작 & 첫 내원 (과배란 시작)',
+          range: `${fmtKo(sch.cd1)} → 첫 내원 ${fmtKo(sch.firstVisitDate)}`,
+          chip: 'chip-visit',
+          desc: `생리 ${state.firstVisitCd}일차에 내원해 초음파·호르몬 피검사, 시술 동의서 작성, 자가주사 교육을 받고 과배란 주사를 시작합니다.`
+        },
+        {
+          step: 'STEP 2',
+          title: `과배란 주사 및 중간 진찰 (${state.stimDays}일간)`,
+          range: `${fmtKo(sch.stimStart)} ~ ${fmtKo(sch.triggerDate)}`,
+          chip: 'chip-stim',
+          desc: `매일 일정한 시간에 과배란 주사를 투여하며, 난포 성장을 확인하기 위해 중간에 약 ${sch.visits.filter(v => v.date >= sch.stimStart && v.date <= sch.triggerDate).length}회(첫 내원 포함) 병원에 내원합니다.`
+        },
+        {
+          step: 'STEP 3',
+          title: '최종 성숙 주사 (트리거) & 채취 전 금식',
+          range: `${fmtKo(sch.triggerDate)} 밤 투여 → ${fmtKo(sch.preOpuDate)} 자정 금식`,
+          chip: 'chip-trigger',
+          desc: '채취 36시간 전 밤, 병원이 지정한 시각에 정확히 성숙 주사를 맞습니다. 다음 날 밤부터는 수면마취를 위해 물 포함 금식을 시작합니다.'
+        },
+        {
+          step: 'STEP 4',
+          title: '난자 채취 (OPU) & 배우자 정액 채취',
+          range: `${fmtKo(sch.opuDate)} 아침`,
+          chip: 'chip-opu',
+          desc: '수면마취 하 질초음파로 난자를 채취(5~10분)하고 약 1시간 회복 후 귀가합니다. 같은 날 배우자 정액 채취 및 수정이 진행됩니다.'
+        },
+        state.transferMode !== 'freeze'
+          ? {
+              step: 'STEP 5',
+              title: `배아 배양 및 신선 배아 이식 (${state.transferMode === 'fresh3' ? '3일' : '5일'} 배양)`,
+              range: `${fmtKo(sch.etDate)}`,
+              chip: 'chip-et',
+              desc: `채취 다음 날 수정 결과를 안내받고, ${state.transferMode === 'fresh3' ? '3일(난할기)' : '5일(포배기)'} 배양 후 마취 없이 자궁 내로 배아를 이식합니다.`
+            }
+          : {
+              step: 'STEP 5',
+              title: '전배아 동결 보존 & 다음 주기 준비',
+              range: `동결 완료 ${fmtKo(addDays(sch.opuDate, 5))} → 다음 생리 예상 ${fmtKo(sch.nextPeriodEst)}`,
+              chip: 'chip-culture',
+              desc: `이번 주기는 배아를 안전하게 동결 보존하고 난소를 충분히 회복한 뒤, 다음 생리 주기에 맞춰 동결이식(${fmtKo(sch.fetWindowStart)}~${fmtKo(sch.fetWindowEnd)} 전후)을 진행합니다.`
+            }
+      ];
+
+      if (state.transferMode !== 'freeze') {
+        steps.push({
+          step: 'STEP 6',
+          title: '황체기 유지 및 임신 확인 피검사',
+          range: `1차 ${fmtKo(sch.hcg1Date)} / 2차 ${fmtKo(sch.hcg2Date)}`,
+          chip: 'chip-hcg',
+          desc: '이식 후 황체호르몬(질정 등)을 꾸준히 사용하며, 지정된 날 피검사(β-hCG)로 착상 및 임신 여부를 확인합니다.'
+        });
+      }
+
+      document.getElementById('timelineList').innerHTML = steps.map(s => `
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full ${s.chip}">${s.step}</span>
+            <span class="text-xs font-medium text-[var(--foreground)] tabular-nums">${s.range}</span>
+          </div>
+          <h3 class="text-sm font-bold text-[var(--foreground)]">${s.title}</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${s.desc}</p>
+        </div>
+      `).join('');
+
+      const checks = [
+        { id: 'c1', label: '난임부부 시술비 지원 결정통지서 발급 여부 확인 (정부24 / 보건소)', timing: '첫 내원 전' },
+        { id: 'c2', label: `첫 내원(${fmtKo(sch.firstVisitDate)}) 예약 및 신분증·서류 준비`, timing: '생리 1일차' },
+        { id: 'c3', label: '자가주사 고정 투여 시간 결정 및 알람 설정', timing: '주사 1일차' },
+        { id: 'c4', label: `성숙 주사(${fmtKo(sch.triggerDate)} 밤) 지정 시각 다중 알람 설정`, timing: '최종 진찰일' },
+        { id: 'c5', label: `난자 채취일(${fmtKo(sch.opuDate)}) 난임휴가 신청 & 배우자 동행 조율`, timing: '1주 전 권장' },
+        { id: 'c6', label: `채취 전날(${fmtKo(sch.preOpuDate)}) 자정 금식 시작 및 네일·액세서리 제거`, timing: '채취 전날' },
+        state.transferMode !== 'freeze'
+          ? { id: 'c7', label: `배아 이식일(${fmtKo(sch.etDate)}) 일정 조율 및 황체호르몬 약물 수령`, timing: '이식 전' }
+          : { id: 'c7', label: '채취 후 OHSS 예방 (이온음료·단백질 섭취, 체중/복부팽만 체크)', timing: '채취 후 1주' },
+        state.transferMode !== 'freeze'
+          ? { id: 'c8', label: `1차 피검사(${fmtKo(sch.hcg1Date)}) 전까지 처방 약물 임의 중단 금지`, timing: '황체기' }
+          : { id: 'c8', label: `다음 생리(${fmtKo(sch.nextPeriodEst)} 전후) 시작 시 동결이식 첫 내원 예약`, timing: '다음 주기' }
+      ];
+
+      const doneCount = checks.filter(c => state.checkedIds.has(c.id)).length;
+      document.getElementById('checklistProgress').textContent = `${doneCount} / ${checks.length} 완료`;
+
+      document.getElementById('checklistItems').innerHTML = checks.map(c => {
+        const checked = state.checkedIds.has(c.id);
+        return `
+          <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--primary)]">
+            <input type="checkbox" data-check-id="${c.id}" ${checked ? 'checked' : ''} class="mt-0.5 accent-[var(--primary)]" />
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-medium ${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${c.label}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">시기: ${c.timing}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-check-id]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) state.checkedIds.add(cb.dataset.checkId);
+          else state.checkedIds.delete(cb.dataset.checkId);
+          renderTimelineAndChecklist(sch);
+        });
+      });
+    }
+
+    function renderWorkTab(sch) {
+      const fullLeaveDays = state.transferMode !== 'freeze' ? 2 : 1;
+      const shortVisits = Math.max(0, sch.visits.length - fullLeaveDays);
+
+      document.getElementById('workSummaryCards').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">총 예상 병원 내원</div>
+          <div class="text-xl font-bold text-[var(--foreground)] tabular-nums">${sch.visits.length}회</div>
+          <div class="text-xs text-[var(--muted-foreground)]">초음파·피검사 등 단기 내원 ${shortVisits}회 포함</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">난임휴가 / 연차 우선 권장</div>
+          <div class="text-xl font-bold text-[var(--chart-4)] tabular-nums">${fullLeaveDays}일</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${state.transferMode !== 'freeze' ? `난자 채취일(${fmtKo(sch.opuDate)}), 배아 이식일(${fmtKo(sch.etDate)})` : `난자 채취일(${fmtKo(sch.opuDate)})`}</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">배우자 필수 동행일</div>
+          <div class="text-xl font-bold text-[var(--chart-2)] tabular-nums">${fmtKo(sch.opuDate)}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">정액 채취 + 수면마취 후 귀가 보호자 동행</div>
+        </div>
+      `;
+
+      document.getElementById('workTableBody').innerHTML = sch.visits.map(v => `
+        <tr class="hover:bg-[var(--background)]">
+          <td class="py-2.5 pr-3 font-semibold text-[var(--foreground)] tabular-nums whitespace-nowrap">${fmtKo(v.date)}</td>
+          <td class="py-2.5 pr-3 text-[var(--muted-foreground)] tabular-nums whitespace-nowrap">D${v.cd}</td>
+          <td class="py-2.5 pr-3">
+            <span class="inline-block px-2 py-0.5 rounded-full font-medium ${v.chipClass}">${v.short}</span>
+          </td>
+          <td class="py-2.5 pr-3 text-[var(--foreground)] whitespace-nowrap">${v.duration}</td>
+          <td class="py-2.5 pr-3 font-medium text-[var(--foreground)] whitespace-nowrap">${v.leave}</td>
+          <td class="py-2.5 text-[var(--muted-foreground)] whitespace-nowrap">${v.partner}</td>
+        </tr>
+      `).join('');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 3000);
+    }
+
+    function buildPlainSummary(sch) {
+      const modeLabel = state.transferMode === 'fresh3'
+        ? '신선 3일 배양 이식'
+        : state.transferMode === 'fresh5' ? '신선 5일 배양 이식' : '전배아 동결';
+      const lines = [
+        `[난임시술(시험관아기) 예상 일정 시뮬레이션]`,
+        `- 방식: ${modeLabel} / 과배란 주사 ${state.stimDays}일`,
+        `- 생리 시작일(D1): ${fmtFullKo(sch.cd1)}`,
+        `- 첫 내원·주사 시작(D${state.firstVisitCd}): ${fmtFullKo(sch.firstVisitDate)}`,
+        `- 최종 성숙 주사(밤): ${fmtFullKo(sch.triggerDate)}`,
+        `- 난자 채취(OPU, 휴가·배우자 필수): ${fmtFullKo(sch.opuDate)}`
+      ];
+      if (state.transferMode !== 'freeze') {
+        lines.push(`- 배아 이식(ET): ${fmtFullKo(sch.etDate)}`);
+        lines.push(`- 1차 임신 확인 피검사: ${fmtFullKo(sch.hcg1Date)}`);
+        lines.push(`- 2차 피검사(더블링): ${fmtFullKo(sch.hcg2Date)}`);
+      } else {
+        lines.push(`- 배아 동결 완료: ${fmtFullKo(addDays(sch.opuDate, 5))}`);
+        lines.push(`- 다음 생리 예상일: ${fmtFullKo(sch.nextPeriodEst)}`);
+        lines.push(`- 다음 주기 동결이식(FET) 예상: ${fmtKo(sch.fetWindowStart)} ~ ${fmtKo(sch.fetWindowEnd)}`);
+      }
+      lines.push(`- 총 예상 병원 내원: ${sch.visits.length}회`);
+      lines.push(`※ 실제 일정은 개인 난소 반응 및 병원 안내에 따라 달라집니다.`);
+      return lines.join('\n');
+    }
+
+    function downloadIcs(sch) {
+      function icsDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}${m}${day}`;
+      }
+      const keyEvents = [];
+      for (const [k, evs] of sch.dayMap.entries()) {
+        for (const ev of evs) {
+          if (ev.major || ev.isVisit) {
+            keyEvents.push({ date: parseLocalDate(k), ev });
+          }
+        }
+      }
+      const body = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//IVF Schedule Simulator//KO',
+        'CALSCALE:GREGORIAN'
+      ];
+      keyEvents.forEach(({ date, ev }, idx) => {
+        const dtStart = icsDate(date);
+        const dtEnd = icsDate(addDays(date, 1));
+        const desc = `${ev.desc} | 휴가: ${ev.leave} | 배우자: ${ev.partner}`.replace(/\n/g, ' ');
+        body.push(
+          'BEGIN:VEVENT',
+          `UID:ivf-sim-${dtStart}-${idx}@local`,
+          `DTSTART;VALUE=DATE:${dtStart}`,
+          `DTEND;VALUE=DATE:${dtEnd}`,
+          `SUMMARY:[시험관] ${ev.title}`,
+          `DESCRIPTION:${desc}`,
+          'END:VEVENT'
+        );
+      });
+      body.push('END:VCALENDAR');
+
+      const blob = new Blob([body.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ivf-schedule-${state.cd1}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('캘린더(.ics) 파일이 다운로드되었습니다.');
+    }
+
+    let currentSchedule = null;
+
+    function updateAll(resetSelection = false) {
+      currentSchedule = buildSchedule();
+      if (resetSelection || !state.selectedDateKey || !currentSchedule.dayMap.has(state.selectedDateKey)) {
+        state.selectedDateKey = fmtKey(currentSchedule.opuDate);
+      }
+
+      document.getElementById('stimDaysLabel').textContent =
+        `${state.stimDays}일${state.stimDays === 10 ? ' (영상 기준)' : ''}`;
+
+      const hints = {
+        fresh3: '채취 후 3일 배양 이식 → 피검사까지 한 달 코스',
+        fresh5: '채취 후 5일(포배기) 배양 이식 → 착상력 높은 배아 선별',
+        freeze: '이번 주기 전배아 동결 → 다음 생리 주기에 동결배아 이식(FET)'
+      };
+      document.getElementById('transferHint').textContent = hints[state.transferMode];
+      document.getElementById('hcgMode').disabled = state.transferMode === 'freeze';
+
+      renderKPIs(currentSchedule);
+      renderAlert(currentSchedule);
+      renderCalendars(currentSchedule);
+      renderDayDetail(currentSchedule);
+      renderTimelineAndChecklist(currentSchedule);
+      renderWorkTab(currentSchedule);
+    }
+
+    document.getElementById('cd1Date').value = state.cd1;
+    document.getElementById('cd1Date').addEventListener('change', e => {
+      if (!e.target.value) return;
+      state.cd1 = e.target.value;
+      updateAll(true);
+    });
+
+    document.querySelectorAll('.quick-date').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const now = new Date();
+        let target = now;
+        if (btn.dataset.quickDate === 'nextMon') {
+          const add = (8 - now.getDay()) % 7 || 7;
+          target = addDays(now, add);
+        } else if (btn.dataset.quickDate === 'nextMonth1') {
+          target = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+        }
+        state.cd1 = toDateInputValue(target);
+        document.getElementById('cd1Date').value = state.cd1;
+        updateAll(true);
+      });
+    });
+
+    document.querySelectorAll('.first-visit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.firstVisitCd = Number(btn.dataset.val);
+        document.querySelectorAll('.first-visit-btn').forEach(b =>
+          b.setAttribute('aria-pressed', String(b === btn)));
+        updateAll(false);
+      });
+    });
+
+    document.getElementById('stimDays').addEventListener('input', e => {
+      state.stimDays = Number(e.target.value);
+      updateAll(false);
+    });
+
+    document.querySelectorAll('.transfer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.transferMode = btn.dataset.val;
+        document.querySelectorAll('.transfer-btn').forEach(b =>
+          b.setAttribute('aria-pressed', String(b === btn)));
+        updateAll(false);
+      });
+    });
+
+    document.getElementById('hcgMode').addEventListener('change', e => {
+      state.hcgMode = e.target.value;
+      updateAll(false);
+    });
+
+    document.getElementById('showLuteal').addEventListener('change', e => {
+      state.showLuteal = e.target.checked;
+      updateAll(false);
+    });
+
+    document.getElementById('showWeekendAlert').addEventListener('change', e => {
+      state.showWeekendAlert = e.target.checked;
+      updateAll(false);
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b =>
+          b.setAttribute('aria-selected', String(b === btn)));
+        ['calendar', 'timeline', 'work'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== state.activeTab);
+        });
+      });
+    });
+
+    document.getElementById('btnCopySummary').addEventListener('click', async () => {
+      const text = buildPlainSummary(currentSchedule);
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('예상 일정 요약이 클립보드에 복사되었습니다.');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('예상 일정 요약이 복사되었습니다.');
+      }
+    });
+
+    document.getElementById('btnDownloadIcs').addEventListener('click', () => {
+      downloadIcs(currentSchedule);
+    });
+
+    updateAll(true);
+  </script>
+</body>
+</html>

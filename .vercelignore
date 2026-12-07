@@ -1,0 +1,5 @@
+pipeline/
+data/
+docs/
+*.md
+.DS_Store
