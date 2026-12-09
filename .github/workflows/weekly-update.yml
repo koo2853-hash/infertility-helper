@@ -1,0 +1,45 @@
+name: 주 1회 난임 영상 자동 업데이트
+
+on:
+  schedule:
+    # 매주 금요일 오전 9시 (한국시간 KST = UTC 00:00)
+    - cron: "0 0 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-videos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 패키지 설치 (yt-dlp, google-genai)
+        run: pip install -r pipeline/requirements.txt
+
+      - name: 신규 영상 수집 및 요약
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 pipeline/sync_weekly.py
+
+      - name: 데이터 무결성 검증
+        run: python3 pipeline/validate.py
+
+      - name: 변경 사항 커밋 및 푸시 (Vercel 자동 배포)
+        run: |
+          if git diff --quiet youtube/data/videos.json; then
+            echo "변경된 영상이 없습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add youtube/data/videos.json
+          git commit -m "Weekly auto-update: $(date +'%Y-%m-%d')"
+          git push
