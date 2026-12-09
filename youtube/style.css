@@ -12,6 +12,8 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-syste
 .title-row h1{font-size:18px;margin:0;flex:1}
 .home{text-decoration:none;color:var(--sub);font-size:18px;padding:0 4px}
 .count{color:var(--sub);font-size:13px}
+.updated{margin:2px 0 0 28px;font-size:12px;color:var(--sub)}
+.updated strong{color:var(--accent);font-weight:600}
 .search input{width:100%;margin:8px 0 6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:16px}
 .row{display:flex;gap:6px;margin:6px 0}
 .scroll{overflow-x:auto;scrollbar-width:none;white-space:nowrap}

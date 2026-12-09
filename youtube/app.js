@@ -221,6 +221,27 @@
     }).join("");
   }
 
+  function fmtDate(d) { return d ? d.replace(/-/g, ".") : ""; }
+
+  function renderUpdated() {
+    var el = $("updated");
+    if (!el) return;
+    var maxAll = "", maxLive = "";
+    data.forEach(function (it) {
+      var d = it.date || "";
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+      if (d > maxAll) maxAll = d;
+      if (it.kind === "live" && d > maxLive) maxLive = d;
+    });
+    if (!maxAll) { el.hidden = true; return; }
+    var text = "최신 <strong>" + esc(fmtDate(maxAll)) + "</strong> 영상까지 업데이트";
+    if (maxLive && maxLive !== maxAll) {
+      text += " · 라이브 " + esc(fmtDate(maxLive)) + "까지";
+    }
+    el.innerHTML = text;
+    el.hidden = false;
+  }
+
   function update(resetPage) {
     if (resetPage) shown = PAGE;
     writeURL();
@@ -269,6 +290,7 @@
           it._i = i;
           it._hay = compact(it.title + " " + it.summary + " " + (it.tags || []).join(" "));
         });
+        renderUpdated();
         update(false);
       })
       .catch(function () {
