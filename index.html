@@ -9,7 +9,9 @@
 @media (prefers-color-scheme:dark){:root{--bg:#111318;--card:#1a1d24;--text:#eceef2;--sub:#9aa1ad;--line:#2a2e37}}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 main{max-width:520px;margin:0 auto;padding:40px 16px}
-h1{font-size:22px;margin:0 0 20px}
+h1{font-size:22px;margin:0 0 14px}
+.motto{margin:0 0 18px;padding:14px 18px;border-left:4px solid #3b82f6;border-radius:0 12px 12px 0;background:#eef5fc;color:#162230;font-size:17px;font-weight:700;line-height:1.5}
+@media (prefers-color-scheme:dark){.motto{border-left-color:#7ab8f5;background:#22303e;color:#f1f5f9}}
 a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
 a.card b{font-size:17px}
 a.card p{margin:4px 0 0;color:var(--sub);font-size:14px}
@@ -18,6 +20,7 @@ a.card p{margin:4px 0 0;color:var(--sub);font-size:14px}
 <body>
 <main>
   <h1>난임 도우미</h1>
+  <blockquote class="motto">궁극적인 목표는<br>건강한 임신의 성공입니다.</blockquote>
   <a class="card" href="/schedule/"><b>📅 시술 일정 시뮬레이션</b><p>시험관 한 달 일정을 시뮬레이션해 봅니다.</p></a>
   <a class="card" href="/youtube/"><b>▶ 난임 영상 찾기</b><p>난임 전문의 숏츠·라이브 Q&amp;A·긴 영상을 검색합니다.</p></a>
 </main>

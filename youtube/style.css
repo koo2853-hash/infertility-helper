@@ -27,6 +27,8 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-syste
 .opts select{padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font-size:13px}
 .chk{display:flex;align-items:center;gap:3px;color:var(--sub)}
 main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
+.motto{margin:0 0 10px;padding:14px 18px;border-left:4px solid #3b82f6;border-radius:0 12px 12px 0;background:#eef5fc;color:#162230;font-size:17px;font-weight:700;line-height:1.5}
+@media (prefers-color-scheme:dark){.motto{border-left-color:#7ab8f5;background:#22303e;color:#f1f5f9}}
 .notice{font-size:12px;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 10px}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
