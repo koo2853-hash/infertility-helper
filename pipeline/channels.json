@@ -1,0 +1,65 @@
+{
+  "categories": [
+    "시술 일반·성공률",
+    "PGT·배아·배양",
+    "이식 후·착상",
+    "임신 초기·유산·출혈",
+    "나팔관·자궁외임신",
+    "난소기능·AMH·난자 질",
+    "다낭성·배란유도",
+    "자궁·내막 질환·시술",
+    "남성 난임·정자",
+    "약물·주사·보조제",
+    "자극법·채취·주기",
+    "부부관계·생활습관",
+    "반복 실패·검사·결정",
+    "기형·태아검사·출산",
+    "심리"
+  ],
+  "exclude_keywords": [
+    "청소기",
+    "전자책",
+    "선교사",
+    "병원 공지",
+    "이전 안내",
+    "브이로그",
+    "vlog",
+    "토크 콘서트",
+    "방송 출연"
+  ],
+  "sources": [
+    {
+      "channel": "우리동네 난임전문의이재호",
+      "kind": "short",
+      "playlist_id": "PL0enJOO3MSgEqOZsbsm2ETxy4U_KMcBA-",
+      "max_recent": 30
+    },
+    {
+      "channel": "우리동네 난임전문의이재호",
+      "kind": "live",
+      "playlist_id": "PL0enJOO3MSgG8nhu2gimUJvjHY3Zl1ZyU",
+      "max_recent": 3
+    },
+    {
+      "channel": "우리동네 난임전문의이재호",
+      "kind": "video",
+      "playlist_id": "PL0enJOO3MSgFiogKHqtnodhsqiOWmr-X3",
+      "playlist_name": "이재호가 답하다",
+      "max_recent": 10
+    },
+    {
+      "channel": "우리동네 난임전문의이재호",
+      "kind": "video",
+      "playlist_id": "PL0enJOO3MSgERaU53TATY9naeT3ruvfI4",
+      "playlist_name": "난임관련 Yes or No!",
+      "max_recent": 10
+    },
+    {
+      "channel": "우리동네 난임전문의이재호",
+      "kind": "video",
+      "playlist_id": "PL0enJOO3MSgFmoJrfQ9QVBsrrRgZmCkR9",
+      "playlist_name": "난임시술을 받고 복습! 해야 할 영상",
+      "max_recent": 10
+    }
+  ]
+}
