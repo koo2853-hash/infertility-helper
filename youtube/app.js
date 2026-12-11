@@ -204,7 +204,9 @@
       var meta = '<span class="kind k-' + it.kind + '">' + KIND_LABEL[it.kind] + "</span>" +
         "<span>" + esc(it.category) + "</span>";
       if (it.kind === "short" && it.views != null) meta += "<span>조회 " + fmtViews(it.views) + "</span>";
-      if (it.kind === "live") meta += "<span>" + esc(it.date) + " · " + fmtTime(it.start_sec) + "</span>";
+      var dateLabel = it.date ? fmtDate(it.date) : "게시일 미확인";
+      if (it.kind === "live") dateLabel += " · " + fmtTime(it.start_sec);
+      meta += "<span>" + esc(dateLabel) + "</span>";
       if (state.ch === "all" && it.channel.indexOf("이재호") === -1) meta += "<span>" + esc(it.channel) + "</span>";
       if (it.low_info) meta += '<span class="lowtag">정보 부족</span>';
       var sum = it.summary
