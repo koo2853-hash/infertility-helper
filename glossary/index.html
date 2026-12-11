@@ -29,6 +29,7 @@
     <a href="#ivf">시험관 치료 과정</a>
     <a href="#female">여성 난임·기초검사</a>
     <a href="#male">남성 난임·정자</a>
+    <a href="#lab-results">검사 수치 읽기</a>
     <a href="#retrieval">과배란·난자 채취</a>
     <a href="#fertilization">수정·배아 발달</a>
     <a href="#grading">배아 등급·PGT</a>
@@ -38,318 +39,420 @@
     <a href="#community">커뮤니티 줄임말</a>
     <a href="#rates">시험관 지표·계산기</a>
   </nav>
+  <div class="topic-actions" id="topic-actions" hidden>
+    <button id="expand-topics" type="button">전체 펼치기</button>
+    <button id="collapse-topics" type="button">전체 접기</button>
+  </div>
   <p class="empty" id="search-empty" hidden>검색 결과가 없습니다. 예를 들어 FET 또는 동결이식으로 검색해 보세요.</p>
-  <section class="section" id="ivf" data-topic>
-    <h2>시험관 치료 과정</h2>
-    <ol class="steps">
-      <li data-entry><strong>기초검사</strong><span>AMH, 난포 수, 정액검사 등을 확인합니다.</span></li>
-      <li data-entry><strong>과배란</strong><span>여러 난포가 자라도록 약으로 자극합니다.</span></li>
-      <li data-entry><strong>트리거</strong><span>채취 전 난자의 최종 성숙을 유도합니다.</span></li>
-      <li data-entry><strong>난자 채취</strong><span>난포에서 난자를 채취합니다.</span></li>
-      <li data-entry><strong>수정</strong><span>일반 체외수정이나 미세수정으로 수정을 시도합니다.</span></li>
-      <li data-entry><strong>배아 배양</strong><span>수정란이 분할기, 상실배, 배반포 단계로 자라는지 관찰합니다.</span></li>
-      <li data-entry><strong>배아 이식 또는 동결</strong><span>신선 이식하거나 배아를 동결합니다. 필요한 경우 PGT를 시행합니다.</span></li>
-      <li data-entry><strong>임신 확인</strong><span>혈액검사로 hCG를 확인한 뒤 초음파로 임신낭과 발달 경과를 살핍니다.</span></li>
-    </ol>
-  </section>
-  <section class="section" id="female" data-topic>
-    <h2>여성 난임·기초검사</h2>
-    <div class="table-wrap">
-      <table aria-label="여성 난임·기초검사">
-        <thead><tr><th scope="col">용어</th><th scope="col">영문·약어</th><th scope="col">의미</th></tr></thead>
-        <tbody>
-          <tr data-entry><th scope="row">난소예비력</th><td>Ovarian reserve</td><td>난소에 남아 있는 난자 자원의 양적 상태</td></tr>
-          <tr data-entry><th scope="row">난소나이</th><td>—</td><td>AMH 등을 연령대별 수치와 비교한 표현. 실제 난자 나이와는 다름</td></tr>
-          <tr data-entry><th scope="row">항뮬러관호르몬</th><td>AMH</td><td>난소예비력과 과배란 반응을 평가하는 지표</td></tr>
-          <tr data-entry><th scope="row">동난포 수</th><td>AFC</td><td>초음파에서 보이는 작은 동난포의 개수</td></tr>
-          <tr data-entry><th scope="row">난포자극호르몬</th><td>FSH</td><td>난포 성장을 자극하는 호르몬</td></tr>
-          <tr data-entry><th scope="row">황체형성호르몬</th><td>LH</td><td>배란 및 난자의 최종 성숙에 관여하는 호르몬</td></tr>
-          <tr data-entry><th scope="row">에스트라디올</th><td>E2</td><td>난포 성장 및 자궁내막 발달에 관여하는 호르몬</td></tr>
-          <tr data-entry><th scope="row">프로게스테론</th><td>P4</td><td>배란 후 자궁내막을 착상에 적합한 상태로 유지하는 데 관여하는 호르몬</td></tr>
-          <tr data-entry><th scope="row">다낭성난소증후군</th><td>PCOS</td><td>배란 장애, 남성호르몬 과다 등과 관련된 질환</td></tr>
-          <tr data-entry><th scope="row">난소예비력 저하</th><td>DOR</td><td>난소에 남은 난자의 양을 나타내는 지표가 낮은 상태</td></tr>
-          <tr data-entry><th scope="row">난관조영술</th><td>HSG</td><td>조영제를 사용해 나팔관이 열려 있는지 살피고 자궁강 모양도 확인하는 검사</td></tr>
-          <tr data-entry><th scope="row">자궁경</th><td>Hysteroscopy</td><td>자궁 내부를 직접 관찰하고 필요시 병변을 제거하는 시술</td></tr>
-          <tr data-entry><th scope="row">자궁내막염</th><td>Endometritis</td><td>자궁내막에 염증이 발생한 상태</td></tr>
-          <tr data-entry><th scope="row">자궁내막증</th><td>Endometriosis</td><td>자궁내막과 유사한 조직이 자궁 밖에 존재하는 질환</td></tr>
-          <tr data-entry><th scope="row">자궁선근증</th><td>Adenomyosis</td><td>자궁내막과 유사한 조직이 자궁 근육층에 존재하는 질환</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">AMH는 난소예비력과 난소 자극에 대한 반응을 평가하는 지표입니다. AMH 수치만으로 난자 질을 판단하거나, 난포 수만으로 다낭성난소증후군을 진단할 수 없습니다.</p>
-  </section>
-  <section class="section" id="male" data-topic>
-    <h2>남성 난임·정자</h2>
-    <div class="table-wrap">
-      <table aria-label="남성 난임·정자">
-        <thead><tr><th scope="col">용어</th><th scope="col">영문·약어</th><th scope="col">의미</th></tr></thead>
-        <tbody>
-          <tr data-entry><th scope="row">정자 농도</th><td>Sperm concentration</td><td>정액 1mL당 정자 수</td></tr>
-          <tr data-entry><th scope="row">운동성</th><td>Motility</td><td>움직이는 정자의 비율</td></tr>
-          <tr data-entry><th scope="row">전진운동성</th><td>Progressive motility</td><td>앞으로 이동할 수 있는 정자의 비율</td></tr>
-          <tr data-entry><th scope="row">정상정자율</th><td>Morphology</td><td>정상적인 형태를 가진 정자의 비율</td></tr>
-          <tr data-entry><th scope="row">희소정자증</th><td>Oligozoospermia</td><td>정자 농도가 낮은 상태</td></tr>
-          <tr data-entry><th scope="row">무정자증</th><td>Azoospermia</td><td>사정한 정액에서 정자가 발견되지 않는 상태</td></tr>
-          <tr data-entry><th scope="row">기형정자증</th><td>Teratozoospermia</td><td>정상형태 정자의 비율이 낮은 상태</td></tr>
-          <tr data-entry><th scope="row">정자무력증</th><td>Asthenozoospermia</td><td>정자의 운동성이 낮은 상태</td></tr>
-          <tr data-entry><th scope="row">정계정맥류</th><td>Varicocele</td><td>고환 주변 정맥이 비정상적으로 확장된 상태</td></tr>
-          <tr data-entry><th scope="row">정자 DNA 손상</th><td>SDF</td><td>정자 DNA 가닥이 끊어진 상태를 뜻하는 정자 DNA 단편화</td></tr>
-          <tr data-entry><th scope="row">고환 정자 채취술</th><td>TESE</td><td>고환 조직에서 정자를 확보하는 수술</td></tr>
-          <tr data-entry><th scope="row">미세수술 정자 채취술</th><td>micro-TESE</td><td>수술용 현미경으로 정자가 생성될 가능성이 있는 조직을 찾아 채취</td></tr>
-          <tr data-entry><th scope="row">바이알</th><td>Vial</td><td>정자 등을 동결 보관하는 용기</td></tr>
-          <tr data-entry><th scope="row">스트로</th><td>Straw</td><td>가느다란 관 형태의 동결 보관 용기</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">“정상정자 1%”는 형태 기준을 충족한 정자의 비율입니다. 형태, 생존율, 운동성은 정액검사의 서로 다른 항목입니다.</p>
-  </section>
-  <section class="section" id="retrieval" data-topic>
-    <h2>과배란·난자 채취</h2>
-    <div class="table-wrap">
-      <table aria-label="과배란·난자 채취">
-        <thead><tr><th scope="col">용어</th><th scope="col">영문·약어</th><th scope="col">의미</th></tr></thead>
-        <tbody>
-          <tr data-entry><th scope="row">배란유도</th><td>OI</td><td>배란이 이루어지도록 약물을 사용하는 치료</td></tr>
-          <tr data-entry><th scope="row">과배란</th><td>OS</td><td>여러 난포가 동시에 성장하도록 자극하는 치료</td></tr>
-          <tr data-entry><th scope="row">난포</th><td>Follicle</td><td>난자가 성장하는 난소 내부의 주머니</td></tr>
-          <tr data-entry><th scope="row">저자극</th><td>Mild stimulation</td><td>상대적으로 적은 약물 자극을 사용하는 방식</td></tr>
-          <tr data-entry><th scope="row">저반응</th><td>Poor response</td><td>과배란 자극에도 난소 반응이 적은 상태</td></tr>
-          <tr data-entry><th scope="row">트리거</th><td>Trigger</td><td>채취 전 난자의 최종 성숙을 유도하는 약물 투여</td></tr>
-          <tr data-entry><th scope="row">듀얼 트리거</th><td>Dual trigger</td><td>hCG와 GnRH 작용제를 함께 사용하는 최종 성숙 유도 방식</td></tr>
-          <tr data-entry><th scope="row">조기배란</th><td>Premature ovulation</td><td>예정된 채취 전에 배란되는 현상</td></tr>
-          <tr data-entry><th scope="row">난자 채취</th><td>OPU</td><td>난포에서 난자를 회수하는 시술</td></tr>
-          <tr data-entry><th scope="row">공난포</th><td>Empty follicle</td><td>난포에서 난자가 회수되지 않은 경우</td></tr>
-          <tr data-entry><th scope="row">미성숙 난자</th><td>GV·MI</td><td>최종 성숙 단계에 도달하지 못한 난자</td></tr>
-          <tr data-entry><th scope="row">성숙 난자</th><td>MII</td><td>일반적으로 미세수정에 사용할 수 있는 성숙 단계의 난자</td></tr>
-          <tr data-entry><th scope="row">난소과자극증후군</th><td>OHSS</td><td>난소 자극 후 난소 비대, 복수 등이 발생할 수 있는 합병증</td></tr>
-          <tr data-entry><th scope="row">난자 모으기</th><td>Oocyte banking</td><td>여러 차례 채취하여 난자를 동결·축적하는 방식</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">초음파에서 보인 난포 수와 실제 채취되는 난자 수는 다를 수 있습니다.</p>
-  </section>
-  <section class="section" id="fertilization" data-topic>
-    <h2>수정·배아 발달</h2>
-    <div class="table-wrap">
-      <table aria-label="수정·배아 발달">
-        <thead><tr><th scope="col">용어</th><th scope="col">영문·약어</th><th scope="col">의미</th></tr></thead>
-        <tbody>
-          <tr data-entry><th scope="row">인공수정</th><td>IUI</td><td>처리된 정자를 자궁 안에 주입하는 시술</td></tr>
-          <tr data-entry><th scope="row">시험관 아기</th><td>IVF</td><td>체외에서 난자와 정자를 수정시키는 치료</td></tr>
-          <tr data-entry><th scope="row">미세수정</th><td>ICSI</td><td>정자 한 개를 난자 내부에 직접 주입</td></tr>
-          <tr data-entry><th scope="row">고배율 미세수정</th><td>IMSI</td><td>고배율 현미경으로 정자의 형태를 관찰해 선별한 뒤 미세수정</td></tr>
-          <tr data-entry><th scope="row">정상수정</th><td>2PN</td><td>수정 후 두 개의 전핵이 관찰되는 상태</td></tr>
-          <tr data-entry><th scope="row">비정상수정</th><td>Abnormal fertilization</td><td>전핵 수 등에서 비정상적인 수정 양상을 보이는 상태</td></tr>
-          <tr data-entry><th scope="row">분할기 배아</th><td>Cleavage embryo</td><td>수정란이 여러 세포로 분열하는 단계</td></tr>
-          <tr data-entry><th scope="row">상실배</th><td>Morula</td><td>세포들이 밀집되는 배아 발달 단계</td></tr>
-          <tr data-entry><th scope="row">배반포</th><td>Blastocyst</td><td>내부에 공간이 형성되고 세포가 분화된 배아</td></tr>
-          <tr data-entry><th scope="row">발달 정지</th><td>Developmental arrest</td><td>배아가 더 이상 정상적으로 발달하지 않는 상태</td></tr>
-          <tr data-entry><th scope="row">보조부화술</th><td>AH</td><td>배아를 둘러싼 투명대를 얇게 하거나 일부 개방하는 기술</td></tr>
-          <tr data-entry><th scope="row">유리화 동결</th><td>Vitrification</td><td>난자나 배아를 초급속 냉동하여 보존하는 기술</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="example" data-extra>
-      <h3>배양일과 배아 발달</h3>
-      <ol class="stages">
-        <li><strong>1일</strong> 전핵 확인</li>
-        <li><strong>2~3일</strong> 분할기</li>
-        <li><strong>4일</strong> 상실배</li>
-        <li><strong>5~6일</strong> 배반포</li>
+  <details class="section" id="ivf" data-topic open>
+    <summary><h2>시험관 치료 과정</h2></summary>
+    <div class="section-body">
+      <ol class="steps">
+        <li data-entry><strong>기초검사</strong><span>AMH, 난포 수, 정액검사 등을 확인합니다.</span></li>
+        <li data-entry><strong>과배란</strong><span>여러 난포가 자라도록 약으로 자극합니다.</span></li>
+        <li data-entry><strong>트리거</strong><span>채취 전 난자의 최종 성숙을 유도합니다.</span></li>
+        <li data-entry><strong>난자 채취</strong><span>난포에서 난자를 채취합니다.</span></li>
+        <li data-entry><strong>수정</strong><span>일반 체외수정이나 미세수정으로 수정을 시도합니다.</span></li>
+        <li data-entry><strong>배아 배양</strong><span>수정란이 분할기, 상실배, 배반포 단계로 자라는지 관찰합니다.</span></li>
+        <li data-entry><strong>배아 이식 또는 동결</strong><span>신선 이식하거나 배아를 동결합니다. 필요한 경우 PGT를 시행합니다.</span></li>
+        <li data-entry><strong>임신 확인</strong><span>혈액검사로 hCG를 확인한 뒤 초음파로 임신낭과 발달 경과를 살핍니다.</span></li>
       </ol>
-      <p>대표적인 흐름입니다. 실제 발달 속도는 배아마다 다릅니다.</p>
     </div>
-  </section>
-  <section class="section" id="grading" data-topic>
-    <h2>배아 등급·PGT</h2>
-    <div class="table-wrap">
-      <table aria-label="배아 등급·PGT">
-        <thead><tr><th scope="col">용어</th><th scope="col">의미</th></tr></thead>
-        <tbody>
-          <tr data-entry><th scope="row">상급·중급·하급</th><td>배아의 형태와 발달 상태를 평가한 등급. 병원별 기준 차이 존재</td></tr>
-          <tr data-entry><th scope="row">8세포기</th><td>배아가 8개의 세포로 분열한 상태</td></tr>
-          <tr data-entry><th scope="row">파편화(Fragmentation)</th><td>분할기 배아에서 세포질 조각 등이 관찰되는 현상</td></tr>
-          <tr data-entry><th scope="row">ICM</th><td>내세포괴. 주로 태아를 형성하는 세포 집단</td></tr>
-          <tr data-entry><th scope="row">TE</th><td>영양외배엽. 주로 태반 형성에 관여하는 세포층</td></tr>
-          <tr data-entry><th scope="row">PGT</th><td>이식 전에 배아에서 채취한 세포를 검사하는 착상 전 유전검사</td></tr>
-          <tr data-entry><th scope="row">PGT-A</th><td>배아 세포의 염색체 수적 이상을 평가하는 검사</td></tr>
-          <tr data-entry><th scope="row">PGT-M</th><td>특정 단일유전자 질환 검사</td></tr>
-          <tr data-entry><th scope="row">PGT-SR</th><td>염색체 구조적 재배열 관련 검사</td></tr>
-          <tr data-entry><th scope="row">유플로이드</th><td>Euploid. PGT-A상 정상 염색체 수를 보이는 결과</td></tr>
-          <tr data-entry><th scope="row">애뉴플로이드</th><td>Aneuploid. 염색체 수적 이상이 있는 결과</td></tr>
-          <tr data-entry><th scope="row">모자이크</th><td>Mosaic. 검사에서 정상과 비정상 세포가 섞여 있을 가능성을 시사하는 결과</td></tr>
-        </tbody>
-      </table>
+  </details>
+  <details class="section" id="female" data-topic>
+    <summary><h2>여성 난임·기초검사</h2></summary>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table aria-label="여성 난임·기초검사">
+          <thead><tr><th scope="col">용어</th><th scope="col">영문·약어</th><th scope="col">의미</th></tr></thead>
+          <tbody>
+            <tr data-entry><th scope="row">난소예비력</th><td>Ovarian reserve</td><td>난소에 남아 있는 난자 자원의 양적 상태</td></tr>
+            <tr data-entry><th scope="row">난소나이</th><td>—</td><td>AMH 등을 연령대별 수치와 비교한 표현. 실제 난자 나이와는 다름</td></tr>
+            <tr data-entry><th scope="row">항뮬러관호르몬</th><td>AMH</td><td>난소예비력과 과배란 반응을 평가하는 지표</td></tr>
+            <tr data-entry><th scope="row">동난포 수</th><td>AFC</td><td>초음파에서 보이는 작은 동난포의 개수</td></tr>
+            <tr data-entry><th scope="row">난포자극호르몬</th><td>FSH</td><td>난포 성장을 자극하는 호르몬</td></tr>
+            <tr data-entry><th scope="row">황체형성호르몬</th><td>LH</td><td>배란 및 난자의 최종 성숙에 관여하는 호르몬</td></tr>
+            <tr data-entry><th scope="row">에스트라디올</th><td>E2</td><td>난포 성장 및 자궁내막 발달에 관여하는 호르몬</td></tr>
+            <tr data-entry><th scope="row">프로게스테론</th><td>P4</td><td>배란 후 자궁내막을 착상에 적합한 상태로 유지하는 데 관여하는 호르몬</td></tr>
+            <tr data-entry><th scope="row">다낭성난소증후군</th><td>PCOS</td><td>배란 장애, 남성호르몬 과다 등과 관련된 질환</td></tr>
+            <tr data-entry><th scope="row">난소예비력 저하</th><td>DOR</td><td>난소에 남은 난자의 양을 나타내는 지표가 낮은 상태</td></tr>
+            <tr data-entry><th scope="row">난관조영술</th><td>HSG</td><td>조영제를 사용해 나팔관이 열려 있는지 살피고 자궁강 모양도 확인하는 검사</td></tr>
+            <tr data-entry><th scope="row">자궁경</th><td>Hysteroscopy</td><td>자궁 내부를 직접 관찰하고 필요시 병변을 제거하는 시술</td></tr>
+            <tr data-entry><th scope="row">자궁내막염</th><td>Endometritis</td><td>자궁내막에 염증이 발생한 상태</td></tr>
+            <tr data-entry><th scope="row">자궁내막증</th><td>Endometriosis</td><td>자궁내막과 유사한 조직이 자궁 밖에 존재하는 질환</td></tr>
+            <tr data-entry><th scope="row">자궁선근증</th><td>Adenomyosis</td><td>자궁내막과 유사한 조직이 자궁 근육층에 존재하는 질환</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">AMH는 난소예비력과 난소 자극에 대한 반응을 평가하는 지표입니다. AMH 수치만으로 난자 질을 판단하거나, 난포 수만으로 다낭성난소증후군을 진단할 수 없습니다.</p>
     </div>
-    <div class="example" data-extra>
-      <h3>배반포 등급 읽는 방법</h3>
-      <p>예를 들어 <strong>4AB</strong>의 숫자 4는 배반포의 팽창 단계입니다. 첫 문자 A는 내세포괴, 두 번째 문자 B는 영양외배엽의 형태를 뜻합니다.</p>
-    <div class="table-wrap">
-      <table aria-label="Gardner 배반포 발달 단계">
-        <thead><tr><th scope="col">숫자</th><th scope="col">Gardner 분류의 발달 단계</th></tr></thead>
-        <tbody>
-          <tr data-entry><th scope="row">1</th><td>초기 배반포</td></tr>
-          <tr data-entry><th scope="row">2</th><td>배반포</td></tr>
-          <tr data-entry><th scope="row">3</th><td>완전 배반포</td></tr>
-          <tr data-entry><th scope="row">4</th><td>팽창 배반포</td></tr>
-          <tr data-entry><th scope="row">5</th><td>부화 중 배반포</td></tr>
-          <tr data-entry><th scope="row">6</th><td>부화 완료 배반포</td></tr>
-        </tbody>
-      </table>
+  </details>
+  <details class="section" id="male" data-topic>
+    <summary><h2>남성 난임·정자</h2></summary>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table aria-label="남성 난임·정자">
+          <thead><tr><th scope="col">용어</th><th scope="col">영문·약어</th><th scope="col">의미</th></tr></thead>
+          <tbody>
+            <tr data-entry><th scope="row">정자 농도</th><td>Sperm concentration</td><td>정액 1mL당 정자 수</td></tr>
+            <tr data-entry><th scope="row">운동성</th><td>Motility</td><td>움직이는 정자의 비율</td></tr>
+            <tr data-entry><th scope="row">전진운동성</th><td>Progressive motility</td><td>앞으로 이동할 수 있는 정자의 비율</td></tr>
+            <tr data-entry><th scope="row">정상정자율</th><td>Morphology</td><td>정상적인 형태를 가진 정자의 비율</td></tr>
+            <tr data-entry><th scope="row">희소정자증</th><td>Oligozoospermia</td><td>정자 농도가 낮은 상태</td></tr>
+            <tr data-entry><th scope="row">무정자증</th><td>Azoospermia</td><td>사정한 정액에서 정자가 발견되지 않는 상태</td></tr>
+            <tr data-entry><th scope="row">기형정자증</th><td>Teratozoospermia</td><td>정상형태 정자의 비율이 낮은 상태</td></tr>
+            <tr data-entry><th scope="row">정자무력증</th><td>Asthenozoospermia</td><td>정자의 운동성이 낮은 상태</td></tr>
+            <tr data-entry><th scope="row">정계정맥류</th><td>Varicocele</td><td>고환 주변 정맥이 비정상적으로 확장된 상태</td></tr>
+            <tr data-entry><th scope="row">정자 DNA 손상</th><td>SDF</td><td>정자 DNA 가닥이 끊어진 상태를 뜻하는 정자 DNA 단편화</td></tr>
+            <tr data-entry><th scope="row">고환 정자 채취술</th><td>TESE</td><td>고환 조직에서 정자를 확보하는 수술</td></tr>
+            <tr data-entry><th scope="row">미세수술 정자 채취술</th><td>micro-TESE</td><td>수술용 현미경으로 정자가 생성될 가능성이 있는 조직을 찾아 채취</td></tr>
+            <tr data-entry><th scope="row">바이알</th><td>Vial</td><td>정자 등을 동결 보관하는 용기</td></tr>
+            <tr data-entry><th scope="row">스트로</th><td>Straw</td><td>가느다란 관 형태의 동결 보관 용기</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">“정상정자 1%”는 형태 기준을 충족한 정자의 비율입니다. 형태, 생존율, 운동성은 정액검사의 서로 다른 항목입니다.</p>
     </div>
-      <p class="note">4AA는 형태 등급입니다. 염색체 상태나 이식 결과는 등급만으로 알 수 없습니다.</p>
-    </div>
-  </section>
-  <section class="section" id="transfer" data-topic>
-    <h2>배아 이식·착상</h2>
-    <div class="table-wrap">
-      <table aria-label="배아 이식·착상">
-        <thead><tr><th scope="col">용어</th><th scope="col">영문·약어</th><th scope="col">의미</th></tr></thead>
-        <tbody>
-          <tr data-entry><th scope="row">신선이식</th><td>Fresh ET</td><td>채취한 주기에 동결하지 않은 배아를 이식</td></tr>
-          <tr data-entry><th scope="row">동결이식</th><td>FET</td><td>기존 동결배아를 해동하여 이식</td></tr>
-          <tr data-entry><th scope="row">전량 동결</th><td>Freeze-all</td><td>해당 채취 주기에 이식하지 않고 배아 등을 동결</td></tr>
-          <tr data-entry><th scope="row">자연주기</th><td>NC</td><td>본인의 자연배란을 활용하는 동결이식 방식</td></tr>
-          <tr data-entry><th scope="row">변형자연주기</th><td>mNC</td><td>자연주기에서 배란 유도 주사 등을 활용하는 방식</td></tr>
-          <tr data-entry><th scope="row">인공주기</th><td>AC·HRT</td><td>호르몬 약제로 자궁내막과 이식 시기를 조절</td></tr>
-          <tr data-entry><th scope="row">자궁내막</th><td>Endometrium</td><td>배아가 착상하는 자궁 내부 조직</td></tr>
-          <tr data-entry><th scope="row">황체기 보강</th><td>LPS</td><td>프로게스테론 등을 투여해 착상 환경을 지원</td></tr>
-          <tr data-entry><th scope="row">단일배아 이식</th><td>SET</td><td>배아 1개를 이식</td></tr>
-          <tr data-entry><th scope="row">반복착상실패</th><td>RIF</td><td>반복 이식에도 임신이 성립하지 않는 상황으로, 평가 기준은 환자별로 다름</td></tr>
-          <tr data-entry><th scope="row">착상창</th><td>WOI</td><td>자궁내막이 배아를 받아들일 수 있는 시기</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-  <section class="section" id="pregnancy" data-topic>
-    <h2>임신 확인·유산</h2>
-    <div class="table-wrap">
-      <table aria-label="임신 확인·유산">
-        <thead><tr><th scope="col">용어</th><th scope="col">의미</th></tr></thead>
-        <tbody>
-          <tr data-entry><th scope="row">hCG·β-hCG</th><td>임신 검사에서 확인하는 호르몬. 초기에는 필요에 따라 수치의 변화와 초음파 소견을 함께 살핌</td></tr>
-          <tr data-entry><th scope="row">더블링</th><td>hCG가 두 배가 되는 데 걸린 시간. 실제 증가 속도는 시작 수치와 검사 간격에 따라 다름</td></tr>
-          <tr data-entry><th scope="row">아기집(GS)</th><td>초음파에서 확인되는 임신낭</td></tr>
-          <tr data-entry><th scope="row">난황(YS)</th><td>초기 배아의 발달을 지원하는 구조</td></tr>
-          <tr data-entry><th scope="row">CRL</th><td>태아의 머리부터 엉덩이까지의 길이</td></tr>
-          <tr data-entry><th scope="row">FHR</th><td>태아 심박수</td></tr>
-          <tr data-entry><th scope="row">화학적 임신</th><td>hCG로만 확인된 임신</td></tr>
-          <tr data-entry><th scope="row">화학적 유산</th><td>초음파상 임신이 확인되기 전에 임신이 소실된 경우</td></tr>
-          <tr data-entry><th scope="row">임상적 임신</th><td>초음파 등으로 확인된 임신</td></tr>
-          <tr data-entry><th scope="row">계류유산</th><td>임신 발달이 중단됐으나 임신 조직이 자궁에 남아 있는 상태</td></tr>
-          <tr data-entry><th scope="row">절박유산</th><td>임신 중 출혈 등이 있지만 유산이 확정되지 않은 상태</td></tr>
-          <tr data-entry><th scope="row">자궁외임신</th><td>자궁강 외부에 착상한 임신</td></tr>
-          <tr data-entry><th scope="row">반복임신손실(RPL)</th><td>임신 손실이 반복되는 상태. 학회별 세부 정의 차이 존재</td></tr>
-          <tr data-entry><th scope="row">생아출산</th><td>살아 있는 아기를 출산하는 것</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-  <section class="section" id="medications" data-topic>
-    <h2>약제 이름·목적</h2>
-    <div class="table-wrap">
-      <table aria-label="약제 이름·목적">
-        <thead><tr><th scope="col">목적</th><th scope="col">대표 약제</th></tr></thead>
-        <tbody>
-          <tr data-entry><th scope="row">난포 성장(FSH)</th><td>고날에프, 퓨레곤, 폴리트롭, 레코벨, 벰폴라</td></tr>
-          <tr data-entry><th scope="row">난포 성장(FSH+LH)</th><td>퍼고베리스</td></tr>
-          <tr data-entry><th scope="row">난포 성장(hMG)</th><td>IVF-M HP</td></tr>
-          <tr data-entry><th scope="row">경구 배란유도</th><td>페마라, 브레트라</td></tr>
-          <tr data-entry><th scope="row">조기배란 억제</th><td>가니레버, 오가루트란</td></tr>
-          <tr data-entry><th scope="row">최종 성숙 유도(트리거)</th><td>오비드렐, 데카펩틸</td></tr>
-          <tr data-entry><th scope="row">자궁내막 성장</th><td>프로기노바</td></tr>
-          <tr data-entry><th scope="row">프로게스테론 보충</th><td>프롤루텍스, 타이유, 크리논겔, 사이클로제스트</td></tr>
-          <tr data-entry><th scope="row">항혈소판·항응고</th><td>아스피린, 크렉산</td></tr>
-          <tr data-entry><th scope="row">면역 관련</th><td>소론도, 면역글로불린, 콩주사</td></tr>
-          <tr data-entry><th scope="row">혈당 조절</th><td>다이아벡스</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">같은 약이라도 투여 시점과 치료 방식에 따라 역할이 달라질 수 있습니다. 약제 이름은 예시입니다. 처방과 용량은 담당 의료진과 확인하세요.</p>
-  </section>
-  <section class="section" id="community" data-topic>
-    <h2>커뮤니티 줄임말</h2>
-    <div class="table-wrap">
-      <table aria-label="커뮤니티 줄임말">
-        <thead><tr><th scope="col">줄임말</th><th scope="col">의미</th></tr></thead>
-        <tbody>
-          <tr data-entry><th scope="row">시험관</th><td>체외수정 치료</td></tr>
-          <tr data-entry><th scope="row">인공</th><td>인공수정</td></tr>
-          <tr data-entry><th scope="row">과배</th><td>과배란</td></tr>
-          <tr data-entry><th scope="row">배유</th><td>배란유도</td></tr>
-          <tr data-entry><th scope="row">신3동2</th><td>신선 3차·동결 2차</td></tr>
-          <tr data-entry><th scope="row">신선</th><td>신선 치료 주기 또는 신선이식</td></tr>
-          <tr data-entry><th scope="row">동결</th><td>동결배아 이식 또는 배아 동결</td></tr>
-          <tr data-entry><th scope="row">채취</th><td>난자 채취</td></tr>
-          <tr data-entry><th scope="row">이식</th><td>배아 이식</td></tr>
-          <tr data-entry><th scope="row">3배</th><td>3일 배양 배아</td></tr>
-          <tr data-entry><th scope="row">4배</th><td>4일 배양 배아</td></tr>
-          <tr data-entry><th scope="row">5배</th><td>5일 배양 배아</td></tr>
-          <tr data-entry><th scope="row">눈사람</th><td>일반적으로 부화 중인 배반포를 지칭하는 비공식 표현</td></tr>
-          <tr data-entry><th scope="row">피지티</th><td>PGT 검사</td></tr>
-          <tr data-entry><th scope="row">통배</th><td>커뮤니티에서 주로 PGT-A상 정상 판정을 받은 배아를 가리키는 말</td></tr>
-          <tr data-entry><th scope="row">모자</th><td>모자이크 배아</td></tr>
-          <tr data-entry><th scope="row">반착</th><td>반복착상실패 또는 관련 검사</td></tr>
-          <tr data-entry><th scope="row">습유</th><td>습관성 유산</td></tr>
-          <tr data-entry><th scope="row">화유</th><td>화학적 유산</td></tr>
-          <tr data-entry><th scope="row">계유</th><td>계류유산</td></tr>
-          <tr data-entry><th scope="row">피검</th><td>혈액검사</td></tr>
-          <tr data-entry><th scope="row">프게</th><td>프로게스테론</td></tr>
-          <tr data-entry><th scope="row">프롤루</th><td>프롤루텍스</td></tr>
-          <tr data-entry><th scope="row">오비</th><td>오비드렐</td></tr>
-          <tr data-entry><th scope="row">데카</th><td>데카펩틸</td></tr>
-          <tr data-entry><th scope="row">콩주사</th><td>인트라리피드 계열 지방유제 주사</td></tr>
-          <tr data-entry><th scope="row">아기집</th><td>임신낭</td></tr>
-          <tr data-entry><th scope="row">임테기</th><td>임신테스트기</td></tr>
-          <tr data-entry><th scope="row">배테기</th><td>배란테스트기</td></tr>
-          <tr data-entry><th scope="row">얼리</th><td>조기 임신테스트기</td></tr>
-          <tr data-entry><th scope="row">졸업</th><td>난임병원에서 임신 경과 확인 후 일반 산부인과로 전원</td></tr>
-          <tr data-entry><th scope="row">전원</th><td>병원을 변경하는 것</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">줄임말은 커뮤니티와 사람마다 쓰임이 다릅니다. 특히 “신선 차수”는 채취 횟수를 가리킬 수 있어, 이식 횟수와 구분해 읽습니다.</p>
-  </section>
-  <section class="section" id="rates" data-topic>
-    <h2>시험관 지표·계산기</h2>
-    <div class="table-wrap">
-      <table aria-label="시험관 지표·계산기">
-        <thead><tr><th scope="col">지표</th><th scope="col">계산 기준</th><th scope="col">평가 목적</th></tr></thead>
-        <tbody>
-          <tr data-entry><th scope="row">성숙률</th><td>성숙 난자 ÷ 채취 난자</td><td>난자 성숙 상태</td></tr>
-          <tr data-entry><th scope="row">정상수정률(ICSI)</th><td>미세수정 후 정상수정란 ÷ 미세수정한 성숙 난자</td><td>수정 성적</td></tr>
-          <tr data-entry><th scope="row">배반포 형성률</th><td>배반포 ÷ 정상수정란</td><td>배아 발달 성적</td></tr>
-          <tr data-entry><th scope="row">PGT 정상률</th><td>정상 판정 배아 ÷ PGT-A 검사 배아</td><td>염색체 검사 성적</td></tr>
-          <tr data-entry><th scope="row">임상적 임신율</th><td>임상적 임신 건수 ÷ 이식 주기 수</td><td>임신 성적</td></tr>
-          <tr data-entry><th scope="row">누적 생아출산율</th><td>한 채취 주기에서 얻은 배아를 신선 또는 동결 이식해 생아출산에 이른 비율</td><td>최종 치료 성과</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="example" id="calculator" data-extra>
-      <h3>시험관 단계별 결과 계산기</h3>
-      <p>같은 채취 주기의 미세수정 결과를 입력하세요. 배반포와 PGT-A 결과도 같은 미세수정에서 나온 것만 입력합니다.</p>
-      <form id="rate-form">
-        <div class="fields">
-          <label>채취 난자 <input type="number" id="retrieved" name="retrieved" min="0" step="1" inputmode="numeric" value="15"></label>
-          <label>성숙 난자 <input type="number" id="mature" name="mature" min="0" step="1" inputmode="numeric" value="12"></label>
-          <label>미세수정한 성숙 난자 <input type="number" id="injected" name="injected" min="0" step="1" inputmode="numeric" value="12"></label>
-          <label>미세수정 후 정상수정란 <input type="number" id="fertilized" name="fertilized" min="0" step="1" inputmode="numeric" value="9"></label>
-          <label>배반포 <input type="number" id="blastocysts" name="blastocysts" min="0" step="1" inputmode="numeric" value="4"></label>
-          <label>PGT-A 검사 배아 <input type="number" id="tested" name="tested" min="0" step="1" inputmode="numeric" value="4"></label>
-          <label>PGT-A 정상 판정 배아 <input type="number" id="euploid" name="euploid" min="0" step="1" inputmode="numeric" value="2"></label>
+  </details>
+  <details class="section" id="lab-results" data-topic data-search="정액검사 참고 범위 검사 결과 정상 비정상">
+    <summary><h2>검사 수치 읽기</h2></summary>
+    <div class="section-body">
+      <h3>정액검사 참고 하한</h3>
+      <p>WHO 6판(2021)이 제시한 신선 정액의 하위 5백분위 값입니다. 항목별 하한은 참고값이며, 임신 가능성이나 난임 진단은 여러 검사 결과와 병력을 종합해 판단합니다.</p>
+      <div id="semen-reference">
+        <label for="sample-type">검체 종류</label>
+        <select id="sample-type" autocomplete="off">
+          <option value="unknown">검체 종류를 모르겠어요</option>
+          <option value="fresh">채취 후 처리 전 신선 정액</option>
+          <option value="processed">세척·처리 후 또는 해동 후 검체</option>
+        </select>
+        <p id="sample-note" class="small" role="status">검사표에서 검체 종류를 확인하세요. 신선 정액을 선택하면 입력값을 참고 하한과 비교할 수 있습니다.</p>
+        <div class="table-wrap">
+          <table aria-label="WHO 정액검사 참고 하한과 수치 비교">
+            <thead><tr><th scope="col">항목</th><th scope="col">참고 하한</th><th scope="col">내 수치 입력</th></tr></thead>
+            <tbody>
+              <tr data-entry data-reference="1.4">
+                <th scope="row"><label for="semen-volume">정액량 (Volume)</label></th>
+                <td>1.4 mL</td>
+                <td><input id="semen-volume" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" disabled><output for="semen-volume" class="comparison" aria-live="polite"></output></td>
+              </tr>
+              <tr data-entry data-reference="16">
+                <th scope="row"><label for="semen-concentration">정자 농도 (Concentration)</label></th>
+                <td>16 백만/mL</td>
+                <td><input id="semen-concentration" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" disabled><output for="semen-concentration" class="comparison" aria-live="polite"></output></td>
+              </tr>
+              <tr data-entry data-reference="39">
+                <th scope="row"><label for="semen-count">총 정자 수 (Total sperm number)</label></th>
+                <td>39 백만/사정액</td>
+                <td><input id="semen-count" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" disabled><output for="semen-count" class="comparison" aria-live="polite"></output></td>
+              </tr>
+              <tr data-entry data-reference="42">
+                <th scope="row"><label for="semen-motility">총운동성 (Total motility)</label></th>
+                <td>42 %</td>
+                <td><input id="semen-motility" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" disabled><output for="semen-motility" class="comparison" aria-live="polite"></output></td>
+              </tr>
+              <tr data-entry data-reference="30">
+                <th scope="row"><label for="semen-progressive">전진운동성 (Progressive motility)</label></th>
+                <td>30 %</td>
+                <td><input id="semen-progressive" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" disabled><output for="semen-progressive" class="comparison" aria-live="polite"></output></td>
+              </tr>
+              <tr data-entry data-reference="54">
+                <th scope="row"><label for="semen-vitality">생존율 (Vitality)</label></th>
+                <td>54 %</td>
+                <td><input id="semen-vitality" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" disabled><output for="semen-vitality" class="comparison" aria-live="polite"></output></td>
+              </tr>
+              <tr data-entry data-reference="4">
+                <th scope="row"><label for="semen-morphology">정상 형태율 (Morphology)</label></th>
+                <td>4 %</td>
+                <td><input id="semen-morphology" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" disabled><output for="semen-morphology" class="comparison" aria-live="polite"></output></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <button type="reset">예시로 초기화</button>
-      </form>
-      <dl class="rates" aria-live="polite">
-        <div><dt>성숙률</dt><dd><output id="maturity" for="retrieved mature"></output></dd></div>
-        <div><dt>정상수정률 (ICSI)</dt><dd><output id="fertilization-rate" for="injected fertilized"></output></dd></div>
-        <div><dt>배반포 형성률</dt><dd><output id="blastocyst-rate" for="fertilized blastocysts"></output></dd></div>
-        <div><dt>PGT-A 정상률</dt><dd><output id="pgt-rate" for="tested euploid"></output></dd></div>
-      </dl>
-      <p class="small">분모가 0이거나 비어 있으면 해당 비율은 계산하지 않습니다. 이 계산기는 입력한 결과를 정리하는 용도입니다.</p>
-      <noscript><p>계산기를 사용하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+      </div>
+      <p class="note">총 정자 수는 같은 검체의 정액량(mL) × 농도(백만/mL)로 계산할 수 있습니다. 운동성이 네 숫자로 표기되면 검사실의 항목 순서를 확인하세요. 빠른 전진·느린 전진·비전진·비운동 순이라면 앞의 두 값이 전진운동성, 앞의 세 값이 총운동성입니다.</p>
+      <p>동결 보관표의 수치는 동결 전인지 해동 후인지 확인해야 합니다. 해동 후 수치는 보관 기관의 검사 결과와 기준으로 해석합니다. 보관용 스트로 개수만으로 실제 사용 가능량을 알 수 없습니다.</p>
+      <p class="small"><a href="https://www.who.int/publications/i/item/9789240030787">WHO 정액검사 매뉴얼 6판</a> · <a href="https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/male-infertility">유럽비뇨의학회 남성 난임 지침</a> · <a href="https://www.cambridge-ivf.nhs.uk/documents/2236/Sperm_storage_-_Information_for_patients_v2.0.pdf#page=5">Cambridge IVF 동결·해동 안내</a></p>
+      <div class="example">
+        <h3>검사 시기와 조건을 함께 보는 수치</h3>
+        <div class="table-wrap">
+          <table aria-label="여성 난임 검사 수치 해석">
+            <thead><tr><th scope="col">검사</th><th scope="col">단위</th><th scope="col">함께 보는 정보</th></tr></thead>
+            <tbody>
+              <tr data-entry><th scope="row">AMH</th><td>ng/mL 또는 pmol/L</td><td>나이와 검사실의 측정법 및 참고 범위를 확인합니다. 주로 난소 자극에 대한 반응을 예상하는 데 쓰입니다.</td></tr>
+              <tr data-entry><th scope="row">동난포 수 (AFC)</th><td>개</td><td>보통 월경 주기 초기에 초음파로 양쪽 난소의 작은 난포 수를 합산합니다. 나이와 다른 난소예비력 검사 결과를 함께 봅니다.</td></tr>
+              <tr data-entry><th scope="row">기초 FSH·E2</th><td>FSH IU/L, E2 pg/mL 등</td><td>대개 월경 2~4일째에 함께 봅니다. E2가 일찍 오르면 FSH가 낮게 보일 수 있어서 채혈 시점과 두 값을 같이 해석합니다.</td></tr>
+              <tr data-entry><th scope="row">임신 혈액검사 (β-hCG)</th><td>mIU/mL 또는 IU/L</td><td>이식 또는 배란 후 며칠에 검사했는지, 재검에서 어떻게 변했는지, 초음파에서 무엇이 보이는지 함께 봅니다. 한 번의 수치로 임신 위치나 경과를 판단할 수 없습니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small"><a href="https://www.asrm.org/practice-guidance/practice-committee-documents/testing-and-interpreting-measures-of-ovarian-reserve-a-committee-opinion-2020/">ASRM 난소예비력 검사 해석</a> · <a href="https://www.nice.org.uk/guidance/NG126/chapter/diagnosis-of-viable-intrauterine-pregnancy-and-of-tubal-ectopic-pregnancy">NICE 임신 초기 검사 지침</a></p>
+      </div>
     </div>
-  </section>
+  </details>
+  <details class="section" id="retrieval" data-topic>
+    <summary><h2>과배란·난자 채취</h2></summary>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table aria-label="과배란·난자 채취">
+          <thead><tr><th scope="col">용어</th><th scope="col">영문·약어</th><th scope="col">의미</th></tr></thead>
+          <tbody>
+            <tr data-entry><th scope="row">배란유도</th><td>OI</td><td>배란이 이루어지도록 약물을 사용하는 치료</td></tr>
+            <tr data-entry><th scope="row">과배란</th><td>OS</td><td>여러 난포가 동시에 성장하도록 자극하는 치료</td></tr>
+            <tr data-entry><th scope="row">난포</th><td>Follicle</td><td>난자가 성장하는 난소 내부의 주머니</td></tr>
+            <tr data-entry><th scope="row">저자극</th><td>Mild stimulation</td><td>상대적으로 적은 약물 자극을 사용하는 방식</td></tr>
+            <tr data-entry><th scope="row">저반응</th><td>Poor response</td><td>과배란 자극에도 난소 반응이 적은 상태</td></tr>
+            <tr data-entry><th scope="row">트리거</th><td>Trigger</td><td>채취 전 난자의 최종 성숙을 유도하는 약물 투여</td></tr>
+            <tr data-entry><th scope="row">듀얼 트리거</th><td>Dual trigger</td><td>hCG와 GnRH 작용제를 함께 사용하는 최종 성숙 유도 방식</td></tr>
+            <tr data-entry><th scope="row">조기배란</th><td>Premature ovulation</td><td>예정된 채취 전에 배란되는 현상</td></tr>
+            <tr data-entry><th scope="row">난자 채취</th><td>OPU</td><td>난포에서 난자를 회수하는 시술</td></tr>
+            <tr data-entry><th scope="row">공난포</th><td>Empty follicle</td><td>난포에서 난자가 회수되지 않은 경우</td></tr>
+            <tr data-entry><th scope="row">미성숙 난자</th><td>GV·MI</td><td>최종 성숙 단계에 도달하지 못한 난자</td></tr>
+            <tr data-entry><th scope="row">성숙 난자</th><td>MII</td><td>일반적으로 미세수정에 사용할 수 있는 성숙 단계의 난자</td></tr>
+            <tr data-entry><th scope="row">난소과자극증후군</th><td>OHSS</td><td>난소 자극 후 난소 비대, 복수 등이 발생할 수 있는 합병증</td></tr>
+            <tr data-entry><th scope="row">난자 모으기</th><td>Oocyte banking</td><td>여러 차례 채취하여 난자를 동결·축적하는 방식</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">초음파에서 보인 난포 수와 실제 채취되는 난자 수는 다를 수 있습니다.</p>
+    </div>
+  </details>
+  <details class="section" id="fertilization" data-topic>
+    <summary><h2>수정·배아 발달</h2></summary>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table aria-label="수정·배아 발달">
+          <thead><tr><th scope="col">용어</th><th scope="col">영문·약어</th><th scope="col">의미</th></tr></thead>
+          <tbody>
+            <tr data-entry><th scope="row">인공수정</th><td>IUI</td><td>처리된 정자를 자궁 안에 주입하는 시술</td></tr>
+            <tr data-entry><th scope="row">시험관 아기</th><td>IVF</td><td>체외에서 난자와 정자를 수정시키는 치료</td></tr>
+            <tr data-entry><th scope="row">미세수정</th><td>ICSI</td><td>정자 한 개를 난자 내부에 직접 주입</td></tr>
+            <tr data-entry><th scope="row">고배율 미세수정</th><td>IMSI</td><td>고배율 현미경으로 정자의 형태를 관찰해 선별한 뒤 미세수정</td></tr>
+            <tr data-entry><th scope="row">정상수정</th><td>2PN</td><td>수정 후 두 개의 전핵이 관찰되는 상태</td></tr>
+            <tr data-entry><th scope="row">비정상수정</th><td>Abnormal fertilization</td><td>전핵 수 등에서 비정상적인 수정 양상을 보이는 상태</td></tr>
+            <tr data-entry><th scope="row">분할기 배아</th><td>Cleavage embryo</td><td>수정란이 여러 세포로 분열하는 단계</td></tr>
+            <tr data-entry><th scope="row">상실배</th><td>Morula</td><td>세포들이 밀집되는 배아 발달 단계</td></tr>
+            <tr data-entry><th scope="row">배반포</th><td>Blastocyst</td><td>내부에 공간이 형성되고 세포가 분화된 배아</td></tr>
+            <tr data-entry><th scope="row">발달 정지</th><td>Developmental arrest</td><td>배아가 더 이상 정상적으로 발달하지 않는 상태</td></tr>
+            <tr data-entry><th scope="row">보조부화술</th><td>AH</td><td>배아를 둘러싼 투명대를 얇게 하거나 일부 개방하는 기술</td></tr>
+            <tr data-entry><th scope="row">유리화 동결</th><td>Vitrification</td><td>난자나 배아를 초급속 냉동하여 보존하는 기술</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="example" data-extra>
+        <h3>배양일과 배아 발달</h3>
+        <ol class="stages">
+          <li><strong>1일</strong> 전핵 확인</li>
+          <li><strong>2~3일</strong> 분할기</li>
+          <li><strong>4일</strong> 상실배</li>
+          <li><strong>5~6일</strong> 배반포</li>
+        </ol>
+        <p>대표적인 흐름입니다. 실제 발달 속도는 배아마다 다릅니다.</p>
+      </div>
+    </div>
+  </details>
+  <details class="section" id="grading" data-topic>
+    <summary><h2>배아 등급·PGT</h2></summary>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table aria-label="배아 등급·PGT">
+          <thead><tr><th scope="col">용어</th><th scope="col">의미</th></tr></thead>
+          <tbody>
+            <tr data-entry><th scope="row">상급·중급·하급</th><td>배아의 형태와 발달 상태를 평가한 등급. 병원별 기준 차이 존재</td></tr>
+            <tr data-entry><th scope="row">8세포기</th><td>배아가 8개의 세포로 분열한 상태</td></tr>
+            <tr data-entry><th scope="row">파편화(Fragmentation)</th><td>분할기 배아에서 세포질 조각 등이 관찰되는 현상</td></tr>
+            <tr data-entry><th scope="row">ICM</th><td>내세포괴. 주로 태아를 형성하는 세포 집단</td></tr>
+            <tr data-entry><th scope="row">TE</th><td>영양외배엽. 주로 태반 형성에 관여하는 세포층</td></tr>
+            <tr data-entry><th scope="row">PGT</th><td>이식 전에 배아에서 채취한 세포를 검사하는 착상 전 유전검사</td></tr>
+            <tr data-entry><th scope="row">PGT-A</th><td>배아 세포의 염색체 수적 이상을 평가하는 검사</td></tr>
+            <tr data-entry><th scope="row">PGT-M</th><td>특정 단일유전자 질환 검사</td></tr>
+            <tr data-entry><th scope="row">PGT-SR</th><td>염색체 구조적 재배열 관련 검사</td></tr>
+            <tr data-entry><th scope="row">유플로이드</th><td>Euploid. PGT-A상 정상 염색체 수를 보이는 결과</td></tr>
+            <tr data-entry><th scope="row">애뉴플로이드</th><td>Aneuploid. 염색체 수적 이상이 있는 결과</td></tr>
+            <tr data-entry><th scope="row">모자이크</th><td>Mosaic. 검사에서 정상과 비정상 세포가 섞여 있을 가능성을 시사하는 결과</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="example" data-extra>
+        <h3>배반포 등급 읽는 방법</h3>
+        <p>예를 들어 <strong>4AB</strong>의 숫자 4는 배반포의 팽창 단계입니다. 첫 문자 A는 내세포괴, 두 번째 문자 B는 영양외배엽의 형태를 뜻합니다.</p>
+      <div class="table-wrap">
+        <table aria-label="Gardner 배반포 발달 단계">
+          <thead><tr><th scope="col">숫자</th><th scope="col">Gardner 분류의 발달 단계</th></tr></thead>
+          <tbody>
+            <tr data-entry><th scope="row">1</th><td>초기 배반포</td></tr>
+            <tr data-entry><th scope="row">2</th><td>배반포</td></tr>
+            <tr data-entry><th scope="row">3</th><td>완전 배반포</td></tr>
+            <tr data-entry><th scope="row">4</th><td>팽창 배반포</td></tr>
+            <tr data-entry><th scope="row">5</th><td>부화 중 배반포</td></tr>
+            <tr data-entry><th scope="row">6</th><td>부화 완료 배반포</td></tr>
+          </tbody>
+        </table>
+      </div>
+        <p class="note">4AA는 형태 등급입니다. 염색체 상태나 이식 결과는 등급만으로 알 수 없습니다.</p>
+      </div>
+    </div>
+  </details>
+  <details class="section" id="transfer" data-topic>
+    <summary><h2>배아 이식·착상</h2></summary>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table aria-label="배아 이식·착상">
+          <thead><tr><th scope="col">용어</th><th scope="col">영문·약어</th><th scope="col">의미</th></tr></thead>
+          <tbody>
+            <tr data-entry><th scope="row">신선이식</th><td>Fresh ET</td><td>채취한 주기에 동결하지 않은 배아를 이식</td></tr>
+            <tr data-entry><th scope="row">동결이식</th><td>FET</td><td>기존 동결배아를 해동하여 이식</td></tr>
+            <tr data-entry><th scope="row">전량 동결</th><td>Freeze-all</td><td>해당 채취 주기에 이식하지 않고 배아 등을 동결</td></tr>
+            <tr data-entry><th scope="row">자연주기</th><td>NC</td><td>본인의 자연배란을 활용하는 동결이식 방식</td></tr>
+            <tr data-entry><th scope="row">변형자연주기</th><td>mNC</td><td>자연주기에서 배란 유도 주사 등을 활용하는 방식</td></tr>
+            <tr data-entry><th scope="row">인공주기</th><td>AC·HRT</td><td>호르몬 약제로 자궁내막과 이식 시기를 조절</td></tr>
+            <tr data-entry><th scope="row">자궁내막</th><td>Endometrium</td><td>배아가 착상하는 자궁 내부 조직</td></tr>
+            <tr data-entry><th scope="row">황체기 보강</th><td>LPS</td><td>프로게스테론 등을 투여해 착상 환경을 지원</td></tr>
+            <tr data-entry><th scope="row">단일배아 이식</th><td>SET</td><td>배아 1개를 이식</td></tr>
+            <tr data-entry><th scope="row">반복착상실패</th><td>RIF</td><td>반복 이식에도 임신이 성립하지 않는 상황으로, 평가 기준은 환자별로 다름</td></tr>
+            <tr data-entry><th scope="row">착상창</th><td>WOI</td><td>자궁내막이 배아를 받아들일 수 있는 시기</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+  <details class="section" id="pregnancy" data-topic>
+    <summary><h2>임신 확인·유산</h2></summary>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table aria-label="임신 확인·유산">
+          <thead><tr><th scope="col">용어</th><th scope="col">의미</th></tr></thead>
+          <tbody>
+            <tr data-entry><th scope="row">hCG·β-hCG</th><td>임신 검사에서 확인하는 호르몬. 초기에는 필요에 따라 수치의 변화와 초음파 소견을 함께 살핌</td></tr>
+            <tr data-entry><th scope="row">더블링</th><td>hCG가 두 배가 되는 데 걸린 시간. 실제 증가 속도는 시작 수치와 검사 간격에 따라 다름</td></tr>
+            <tr data-entry><th scope="row">아기집(GS)</th><td>초음파에서 확인되는 임신낭</td></tr>
+            <tr data-entry><th scope="row">난황(YS)</th><td>초기 배아의 발달을 지원하는 구조</td></tr>
+            <tr data-entry><th scope="row">CRL</th><td>태아의 머리부터 엉덩이까지의 길이</td></tr>
+            <tr data-entry><th scope="row">FHR</th><td>태아 심박수</td></tr>
+            <tr data-entry><th scope="row">화학적 임신</th><td>hCG로만 확인된 임신</td></tr>
+            <tr data-entry><th scope="row">화학적 유산</th><td>초음파상 임신이 확인되기 전에 임신이 소실된 경우</td></tr>
+            <tr data-entry><th scope="row">임상적 임신</th><td>초음파 등으로 확인된 임신</td></tr>
+            <tr data-entry><th scope="row">계류유산</th><td>임신 발달이 중단됐으나 임신 조직이 자궁에 남아 있는 상태</td></tr>
+            <tr data-entry><th scope="row">절박유산</th><td>임신 중 출혈 등이 있지만 유산이 확정되지 않은 상태</td></tr>
+            <tr data-entry><th scope="row">자궁외임신</th><td>자궁강 외부에 착상한 임신</td></tr>
+            <tr data-entry><th scope="row">반복임신손실(RPL)</th><td>임신 손실이 반복되는 상태. 학회별 세부 정의 차이 존재</td></tr>
+            <tr data-entry><th scope="row">생아출산</th><td>살아 있는 아기를 출산하는 것</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+  <details class="section" id="medications" data-topic>
+    <summary><h2>약제 이름·목적</h2></summary>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table aria-label="약제 이름·목적">
+          <thead><tr><th scope="col">목적</th><th scope="col">대표 약제</th></tr></thead>
+          <tbody>
+            <tr data-entry><th scope="row">난포 성장(FSH)</th><td>고날에프, 퓨레곤, 폴리트롭, 레코벨, 벰폴라</td></tr>
+            <tr data-entry><th scope="row">난포 성장(FSH+LH)</th><td>퍼고베리스</td></tr>
+            <tr data-entry><th scope="row">난포 성장(hMG)</th><td>IVF-M HP</td></tr>
+            <tr data-entry><th scope="row">경구 배란유도</th><td>페마라, 브레트라</td></tr>
+            <tr data-entry><th scope="row">조기배란 억제</th><td>가니레버, 오가루트란</td></tr>
+            <tr data-entry><th scope="row">최종 성숙 유도(트리거)</th><td>오비드렐, 데카펩틸</td></tr>
+            <tr data-entry><th scope="row">자궁내막 성장</th><td>프로기노바</td></tr>
+            <tr data-entry><th scope="row">프로게스테론 보충</th><td>프롤루텍스, 타이유, 크리논겔, 사이클로제스트</td></tr>
+            <tr data-entry><th scope="row">항혈소판·항응고</th><td>아스피린, 크렉산</td></tr>
+            <tr data-entry><th scope="row">면역 관련</th><td>소론도, 면역글로불린, 콩주사</td></tr>
+            <tr data-entry><th scope="row">혈당 조절</th><td>다이아벡스</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">같은 약이라도 투여 시점과 치료 방식에 따라 역할이 달라질 수 있습니다. 약제 이름은 예시입니다. 처방과 용량은 담당 의료진과 확인하세요.</p>
+    </div>
+  </details>
+  <details class="section" id="community" data-topic>
+    <summary><h2>커뮤니티 줄임말</h2></summary>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table aria-label="커뮤니티 줄임말">
+          <thead><tr><th scope="col">줄임말</th><th scope="col">의미</th></tr></thead>
+          <tbody>
+            <tr data-entry><th scope="row">시험관</th><td>체외수정 치료</td></tr>
+            <tr data-entry><th scope="row">인공</th><td>인공수정</td></tr>
+            <tr data-entry><th scope="row">과배</th><td>과배란</td></tr>
+            <tr data-entry><th scope="row">배유</th><td>배란유도</td></tr>
+            <tr data-entry><th scope="row">신3동2</th><td>신선 3차·동결 2차</td></tr>
+            <tr data-entry><th scope="row">신선</th><td>신선 치료 주기 또는 신선이식</td></tr>
+            <tr data-entry><th scope="row">동결</th><td>동결배아 이식 또는 배아 동결</td></tr>
+            <tr data-entry><th scope="row">채취</th><td>난자 채취</td></tr>
+            <tr data-entry><th scope="row">이식</th><td>배아 이식</td></tr>
+            <tr data-entry><th scope="row">3배</th><td>3일 배양 배아</td></tr>
+            <tr data-entry><th scope="row">4배</th><td>4일 배양 배아</td></tr>
+            <tr data-entry><th scope="row">5배</th><td>5일 배양 배아</td></tr>
+            <tr data-entry><th scope="row">눈사람</th><td>일반적으로 부화 중인 배반포를 지칭하는 비공식 표현</td></tr>
+            <tr data-entry><th scope="row">피지티</th><td>PGT 검사</td></tr>
+            <tr data-entry><th scope="row">통배</th><td>커뮤니티에서 주로 PGT-A상 정상 판정을 받은 배아를 가리키는 말</td></tr>
+            <tr data-entry><th scope="row">모자</th><td>모자이크 배아</td></tr>
+            <tr data-entry><th scope="row">반착</th><td>반복착상실패 또는 관련 검사</td></tr>
+            <tr data-entry><th scope="row">습유</th><td>습관성 유산</td></tr>
+            <tr data-entry><th scope="row">화유</th><td>화학적 유산</td></tr>
+            <tr data-entry><th scope="row">계유</th><td>계류유산</td></tr>
+            <tr data-entry><th scope="row">피검</th><td>혈액검사</td></tr>
+            <tr data-entry><th scope="row">프게</th><td>프로게스테론</td></tr>
+            <tr data-entry><th scope="row">프롤루</th><td>프롤루텍스</td></tr>
+            <tr data-entry><th scope="row">오비</th><td>오비드렐</td></tr>
+            <tr data-entry><th scope="row">데카</th><td>데카펩틸</td></tr>
+            <tr data-entry><th scope="row">콩주사</th><td>인트라리피드 계열 지방유제 주사</td></tr>
+            <tr data-entry><th scope="row">아기집</th><td>임신낭</td></tr>
+            <tr data-entry><th scope="row">임테기</th><td>임신테스트기</td></tr>
+            <tr data-entry><th scope="row">배테기</th><td>배란테스트기</td></tr>
+            <tr data-entry><th scope="row">얼리</th><td>조기 임신테스트기</td></tr>
+            <tr data-entry><th scope="row">졸업</th><td>난임병원에서 임신 경과 확인 후 일반 산부인과로 전원</td></tr>
+            <tr data-entry><th scope="row">전원</th><td>병원을 변경하는 것</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">줄임말은 커뮤니티와 사람마다 쓰임이 다릅니다. 특히 “신선 차수”는 채취 횟수를 가리킬 수 있어, 이식 횟수와 구분해 읽습니다.</p>
+    </div>
+  </details>
+  <details class="section" id="rates" data-topic>
+    <summary><h2>시험관 지표·계산기</h2></summary>
+    <div class="section-body">
+      <div class="table-wrap">
+        <table aria-label="시험관 지표·계산기">
+          <thead><tr><th scope="col">지표</th><th scope="col">계산 기준</th><th scope="col">평가 목적</th></tr></thead>
+          <tbody>
+            <tr data-entry><th scope="row">성숙률</th><td>성숙 난자 ÷ 채취 난자</td><td>난자 성숙 상태</td></tr>
+            <tr data-entry><th scope="row">정상수정률(ICSI)</th><td>미세수정 후 정상수정란 ÷ 미세수정한 성숙 난자</td><td>수정 성적</td></tr>
+            <tr data-entry><th scope="row">배반포 형성률</th><td>배반포 ÷ 정상수정란</td><td>배아 발달 성적</td></tr>
+            <tr data-entry><th scope="row">PGT 정상률</th><td>정상 판정 배아 ÷ PGT-A 검사 배아</td><td>염색체 검사 성적</td></tr>
+            <tr data-entry><th scope="row">임상적 임신율</th><td>임상적 임신 건수 ÷ 이식 주기 수</td><td>임신 성적</td></tr>
+            <tr data-entry><th scope="row">누적 생아출산율</th><td>한 채취 주기에서 얻은 배아를 신선 또는 동결 이식해 생아출산에 이른 비율</td><td>최종 치료 성과</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="example" id="calculator" data-extra>
+        <h3>시험관 단계별 결과 계산기</h3>
+        <p>같은 채취 주기의 미세수정 결과를 입력하세요. 배반포와 PGT-A 결과도 같은 미세수정에서 나온 것만 입력합니다.</p>
+        <form id="rate-form">
+          <div class="fields">
+            <label>채취 난자 <input type="number" id="retrieved" name="retrieved" min="0" step="1" inputmode="numeric" value="15"></label>
+            <label>성숙 난자 <input type="number" id="mature" name="mature" min="0" step="1" inputmode="numeric" value="12"></label>
+            <label>미세수정한 성숙 난자 <input type="number" id="injected" name="injected" min="0" step="1" inputmode="numeric" value="12"></label>
+            <label>미세수정 후 정상수정란 <input type="number" id="fertilized" name="fertilized" min="0" step="1" inputmode="numeric" value="9"></label>
+            <label>배반포 <input type="number" id="blastocysts" name="blastocysts" min="0" step="1" inputmode="numeric" value="4"></label>
+            <label>PGT-A 검사 배아 <input type="number" id="tested" name="tested" min="0" step="1" inputmode="numeric" value="4"></label>
+            <label>PGT-A 정상 판정 배아 <input type="number" id="euploid" name="euploid" min="0" step="1" inputmode="numeric" value="2"></label>
+          </div>
+          <button type="reset">예시로 초기화</button>
+        </form>
+        <dl class="rates" aria-live="polite">
+          <div><dt>성숙률</dt><dd><output id="maturity" for="retrieved mature"></output></dd></div>
+          <div><dt>정상수정률 (ICSI)</dt><dd><output id="fertilization-rate" for="injected fertilized"></output></dd></div>
+          <div><dt>배반포 형성률</dt><dd><output id="blastocyst-rate" for="fertilized blastocysts"></output></dd></div>
+          <div><dt>PGT-A 정상률</dt><dd><output id="pgt-rate" for="tested euploid"></output></dd></div>
+        </dl>
+        <p class="small">분모가 0이거나 비어 있으면 해당 비율은 계산하지 않습니다. 이 계산기는 입력한 결과를 정리하는 용도입니다.</p>
+        <noscript><p>계산기를 사용하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+      </div>
+    </div>
+  </details>
   <footer>
     <h2>참고 자료</h2>
     <ul>

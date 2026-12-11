@@ -53,9 +53,17 @@ input {
 }
 input:invalid { border-color: #c44545; }
 .search-status { margin-block: 8px 0 !important; }
-.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .topics a { padding: 5px 10px; text-decoration: none; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.section { background: var(--surface); margin-block: 16px; padding: clamp(16px, 4vw, 28px); border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: 12px; }
+.topic-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.topic-actions button { margin-top: 0; }
+.section { --section-padding: clamp(16px, 4vw, 28px); background: var(--surface); margin-block: 12px; border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: 12px; }
+.section > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px var(--section-padding); list-style: none; cursor: pointer; border-radius: inherit; }
+.section > summary::-webkit-details-marker { display: none; }
+.section > summary::after { content: ""; flex: 0 0 8px; height: 8px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 0 3px 4px; }
+.section[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0; }
+.section > summary h2 { margin: 0; }
+.section-body { padding: 0 var(--section-padding) var(--section-padding); }
 h2 { font-size: clamp(19px, 3vw, 23px); line-height: 1.3; margin: 0 0 16px; letter-spacing: -.03em; }
 h3 { font-size: 17px; line-height: 1.4; margin: 0 0 8px; }
 .steps, .stages { list-style-position: inside; display: grid; gap: 9px; padding: 0; margin: 0; }
@@ -88,3 +96,18 @@ footer ul { padding-left: 20px; }
   th, td { padding-inline: 5px; font-size: 13px; }
   tbody th { width: 24%; }
 }
+#sample-type {
+  max-width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+#semen-reference input { width: min(100%, 8rem); margin: 0; padding: 5px 6px; }
+#semen-reference tbody th { width: 42%; }
+.comparison { display: block; margin-top: 4px; font-size: 13px; font-weight: 650; }
+.comparison[data-level="at-or-above"] { color: var(--accent); }
+.comparison[data-level="below"] { color: light-dark(#914400, #ffc494); }
