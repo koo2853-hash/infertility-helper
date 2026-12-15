@@ -310,24 +310,37 @@
       b.textContent = favs.has(id) ? "★" : "☆";
     });
 
-    fetch("data/videos.json", { cache: "no-cache" })
-      .then(function (r) { return r.json(); })
-      .then(function (rows) {
-        data = rows.filter(function (r) { return r.status === "published"; });
-        data.forEach(function (it, i) {
-          it._i = i;
-          it._title = compact(it.title);
-          var cqaText = (it.comment_qas || []).map(function (c) { return c.q + " " + c.a; }).join(" ");
-          it._cqaHay = compact(cqaText);
-          it._hay = compact(it.title + " " + it.summary + " " + (it.tags || []).join(" ") + " " + cqaText);
+    function loadData(bustCache) {
+      var btn = $("refresh");
+      if (btn) { btn.disabled = true; btn.textContent = "불러오는 중..."; }
+      var url = "data/videos.json" + (bustCache ? "?t=" + Date.now() : "");
+      fetch(url, { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (rows) {
+          data = rows.filter(function (r) { return r.status === "published"; });
+          data.forEach(function (it, i) {
+            it._i = i;
+            it._title = compact(it.title);
+            var cqaText = (it.comment_qas || []).map(function (c) { return c.q + " " + c.a; }).join(" ");
+            it._cqaHay = compact(cqaText);
+            it._hay = compact(it.title + " " + it.summary + " " + (it.tags || []).join(" ") + " " + cqaText);
+          });
+          renderUpdated();
+          update(false);
+        })
+        .catch(function () {
+          $("empty").hidden = false;
+          $("empty").textContent = "데이터를 불러오지 못했습니다. 새로고침해 주세요.";
+        })
+        .finally(function () {
+          if (btn) { btn.disabled = false; btn.textContent = "↻ 새로고침"; }
         });
-        renderUpdated();
-        update(false);
-      })
-      .catch(function () {
-        $("empty").hidden = false;
-        $("empty").textContent = "데이터를 불러오지 못했습니다. 새로고침해 주세요.";
-      });
+    }
+
+    if ($("refresh")) {
+      $("refresh").addEventListener("click", function () { loadData(true); });
+    }
+    loadData(false);
 
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
   }

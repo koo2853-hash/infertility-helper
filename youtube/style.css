@@ -17,6 +17,9 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-syste
 .title-row h1{font-size:18px;margin:0;flex:1}
 .home{text-decoration:none;color:var(--sub);font-size:18px;padding:0 4px}
 .count{color:var(--sub);font-size:13px}
+.refresh{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;white-space:nowrap}
+.refresh:hover{color:var(--text)}
+.refresh:disabled{opacity:.5;cursor:wait}
 .updated{margin:2px 0 0;font-size:12px;color:var(--sub)}
 .updated strong{color:var(--accent);font-weight:600}
 .page-links a{color:var(--text);display:inline-block;padding:4px 2px;text-underline-offset:3px}
