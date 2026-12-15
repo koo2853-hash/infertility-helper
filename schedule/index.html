@@ -97,9 +97,22 @@
     input[type="date"], select {
       color-scheme: light dark;
     }
+    .site-header { background: var(--card); border-bottom: 1px solid var(--border); }
+    .site-nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px; max-width: 80rem; margin: 0 auto; font-size: 14px; }
+    .site-nav a { padding: 7px 11px; border-radius: 8px; color: var(--muted-foreground); text-decoration: none; }
+    .site-nav a:hover { color: var(--foreground); }
+    .site-nav a[aria-current="page"] { background: var(--accent); color: var(--primary); font-weight: 700; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="난임 도우미 메뉴">
+      <a href="/">홈</a>
+      <a href="/schedule/" aria-current="page">시술 일정</a>
+      <a href="/youtube/">영상 찾기</a>
+      <a href="/glossary/">기본 용어집</a>
+    </nav>
+  </header>
   <div class="max-w-7xl mx-auto px-4 py-5 space-y-5">
 
     <!-- Header -->
@@ -117,7 +130,6 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
-        <a href="/glossary/" class="px-3 py-2 text-xs font-medium rounded-lg border border-[var(--border)]">난임 기본 용어집</a>
         <button id="btnCopySummary" type="button"
           class="px-3 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer">
           일정 텍스트 복사

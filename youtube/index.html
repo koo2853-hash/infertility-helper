@@ -11,15 +11,21 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="site-header">
+  <nav class="site-nav" aria-label="난임 도우미 메뉴">
+    <a href="/">홈</a>
+    <a href="/schedule/">시술 일정</a>
+    <a href="/youtube/" aria-current="page">영상 찾기</a>
+    <a href="/glossary/">기본 용어집</a>
+  </nav>
+</header>
 <header class="top">
   <div class="title-row">
-    <a class="home" href="../" aria-label="홈">←</a>
     <h1>난임 영상 찾기</h1>
     <span id="count" class="count"></span>
   </div>
   <p id="updated" class="updated" hidden></p>
   <blockquote class="motto">궁극적인 목표는<br>건강한 임신의 성공입니다.</blockquote>
-  <nav class="page-links" aria-label="관련 메뉴"><a href="/glossary/">난임 기본 용어집</a></nav>
   <div class="search">
     <input id="q" type="search" placeholder="예) 착상 출혈, 프로기노바, AMH" autocomplete="off" enterkeyhint="search">
   </div>
