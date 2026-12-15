@@ -3,6 +3,7 @@ YouTube 페이지 메타데이터에서 병렬로 조회해 채워 넣는다."""
 import concurrent.futures
 import json
 import re
+import time
 import urllib.request
 from pathlib import Path
 
@@ -27,6 +28,7 @@ def fetch_date(vid):
         },
     )
     try:
+        time.sleep(0.25)
         with urllib.request.urlopen(req, timeout=10) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
     except Exception:
@@ -49,7 +51,7 @@ def main():
         return
 
     found = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
         for idx, (vid, dt) in enumerate(ex.map(fetch_date, missing_vids), 1):
             if dt:
                 found[vid] = dt
