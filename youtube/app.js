@@ -176,10 +176,25 @@
     return '<button type="button" data-v="' + esc(val) + '" class="' + (on ? "on" : "") + '">' + label + "</button>";
   }
 
-  function sorted(list) {
+  function titleScore(it, ts) {
+    if (!ts.length) return 0;
+    var t = it._title;
+    var hits = 0;
+    for (var i = 0; i < ts.length; i++) {
+      if (ts[i].some(function (a) { return t.indexOf(a) !== -1; })) hits++;
+    }
+    if (hits === ts.length) return 2;
+    return hits > 0 ? 1 : 0;
+  }
+
+  function sorted(list, ts) {
     var arr = list.slice();
     arr.sort(function (a, b) {
       if (a.low_info !== b.low_info) return a.low_info ? 1 : -1;
+      if (ts && ts.length) {
+        var sa = titleScore(a, ts), sb = titleScore(b, ts);
+        if (sa !== sb) return sb - sa;
+      }
       if (state.sort === "views") {
         var av = a.kind === "short" ? (a.views || 0) : -1;
         var bv = b.kind === "short" ? (b.views || 0) : -1;
@@ -196,7 +211,7 @@
 
   function renderList() {
     var ts = terms(state.q);
-    var list = sorted(baseFilter());
+    var list = sorted(baseFilter(), ts);
     $("count").textContent = list.length + "건";
     $("empty").hidden = list.length > 0;
     $("more").hidden = list.length <= shown;
@@ -290,6 +305,7 @@
         data = rows.filter(function (r) { return r.status === "published"; });
         data.forEach(function (it, i) {
           it._i = i;
+          it._title = compact(it.title);
           it._hay = compact(it.title + " " + it.summary + " " + (it.tags || []).join(" "));
         });
         renderUpdated();
