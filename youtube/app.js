@@ -227,10 +227,19 @@
       var sum = it.summary
         ? '<p class="summary">' + splitSentences(it.summary).map(function (s) { return "<span>" + highlight(s, ts) + "</span>"; }).join("") + "</p>"
         : "";
+      var cqaHtml = "";
+      if (it.comment_qas && it.comment_qas.length) {
+        var openAttr = ts.length && it._cqaHay && ts.every(function (alts) { return alts.some(function (a) { return it._cqaHay.indexOf(a) !== -1; }); }) ? " open" : "";
+        cqaHtml = '<details class="cqa"' + openAttr + '><summary>💬 원장님 댓글 Q&amp;A (' + it.comment_qas.length + '건)</summary>' +
+          '<div class="cqa-list">' + it.comment_qas.map(function (c) {
+            return '<div class="cqa-item"><div class="cqa-q"><strong>Q.</strong> ' + highlight(c.q, ts) + '</div>' +
+              '<div class="cqa-a"><strong>A.</strong> ' + highlight(c.a, ts) + '</div></div>';
+          }).join("") + '</div></details>';
+      }
       var u = urlOf(it);
       return '<li class="item' + (it.low_info ? " low" : "") + '">' +
         '<div class="meta">' + meta + "</div>" +
-        '<h2><a href="' + esc(u) + '" target="_blank" rel="noopener">' + highlight(it.title, ts) + "</a></h2>" + sum +
+        '<h2><a href="' + esc(u) + '" target="_blank" rel="noopener">' + highlight(it.title, ts) + "</a></h2>" + sum + cqaHtml +
         '<div class="actions"><a class="go" href="' + esc(u) + '" target="_blank" rel="noopener">' +
         (it.video_id ? (it.kind === "live" ? "▶ 질문 시작 위치에서 보기" : "▶ 유튜브에서 보기") : "🔍 유튜브에서 검색") + "</a>" +
         '<button class="fav' + (favs.has(it.id) ? " on" : "") + '" data-id="' + esc(it.id) + '" aria-label="즐겨찾기">' +
@@ -306,7 +315,9 @@
         data.forEach(function (it, i) {
           it._i = i;
           it._title = compact(it.title);
-          it._hay = compact(it.title + " " + it.summary + " " + (it.tags || []).join(" "));
+          var cqaText = (it.comment_qas || []).map(function (c) { return c.q + " " + c.a; }).join(" ");
+          it._cqaHay = compact(cqaText);
+          it._hay = compact(it.title + " " + it.summary + " " + (it.tags || []).join(" ") + " " + cqaText);
         });
         renderUpdated();
         update(false);
