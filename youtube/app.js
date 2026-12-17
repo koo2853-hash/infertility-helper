@@ -99,6 +99,33 @@
     return h ? h + ":" + mm : mm;
   }
 
+  var US_RULES = [
+    [["자궁내막종", "초콜릿"], "ovarian endometrioma ultrasound 자궁내막종 초음파"],
+    [["기형종", "유피낭종"], "ovarian dermoid cyst ultrasound 난소 기형종 초음파"],
+    [["난관수종"], "hydrosalpinx ultrasound 난관수종 초음파"],
+    [["물혹", "낭종"], "ovarian cyst ultrasound 난소 물혹 초음파"],
+    [["용종", "폴립"], "endometrial polyp ultrasound 자궁 용종 초음파"],
+    [["근종"], "uterine fibroid myoma ultrasound 자궁근종 초음파"],
+    [["선근증"], "adenomyosis ultrasound 자궁선근증 초음파"],
+    [["중격"], "septate uterus ultrasound 중격자궁 초음파"],
+    [["유착"], "asherman syndrome ultrasound 자궁내막 유착 초음파"],
+    [["다낭성", "pcos"], "polycystic ovary pcos ultrasound 다낭성 난소 초음파"],
+    [["피고임"], "subchorionic hematoma ultrasound 임신 피고임 초음파"],
+    [["아기집", "난황"], "gestational sac yolk sac ultrasound 아기집 난황 초음파"],
+    [["자궁외임신", "자궁 외 임신"], "ectopic pregnancy ultrasound 자궁외임신 초음파"],
+    [["자궁내막", "자궁 내막", "내막 두께"], "endometrial thickness trilaminar ultrasound 자궁내막 초음파"],
+    [["난포"], "ovarian follicle ultrasound 난포 초음파"]
+  ];
+  function ultrasoundUrl(title) {
+    var low = String(title || "").toLowerCase();
+    for (var i = 0; i < US_RULES.length; i++) {
+      if (US_RULES[i][0].some(function (k) { return low.indexOf(k) !== -1; })) {
+        return "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(US_RULES[i][1]);
+      }
+    }
+    return "";
+  }
+
   // 검색어 → 단어별 후보 목록(동의어 포함)
   function terms(q) {
     return q.trim().split(/\s+/).filter(Boolean).map(function (w) {
@@ -239,11 +266,13 @@
           }).join("") + '</div></details>';
       }
       var u = urlOf(it);
+      var usUrl = ultrasoundUrl(it.title);
+      var usHtml = usUrl ? '<a class="us-btn" href="' + esc(usUrl) + '" target="_blank" rel="noopener">🩻 초음파 사진</a>' : "";
       return '<li class="item' + (it.low_info ? " low" : "") + '">' +
         '<div class="meta">' + meta + "</div>" +
         '<h2><a href="' + esc(u) + '" target="_blank" rel="noopener">' + highlight(it.title, ts) + "</a></h2>" + sum + cqaHtml +
-        '<div class="actions"><a class="go" href="' + esc(u) + '" target="_blank" rel="noopener">' +
-        (it.video_id ? (it.kind === "live" ? "▶ 질문 시작 위치에서 보기" : "▶ 유튜브에서 보기") : "🔍 유튜브에서 검색") + "</a>" +
+        '<div class="actions"><div class="act-links"><a class="go" href="' + esc(u) + '" target="_blank" rel="noopener">' +
+        (it.video_id ? (it.kind === "live" ? "▶ 질문 시작 위치에서 보기" : "▶ 유튜브에서 보기") : "🔍 유튜브에서 검색") + "</a>" + usHtml + "</div>" +
         '<button class="fav' + (favs.has(it.id) ? " on" : "") + '" data-id="' + esc(it.id) + '" aria-label="즐겨찾기">' +
         (favs.has(it.id) ? "★" : "☆") + "</button></div></li>";
     }).join("");

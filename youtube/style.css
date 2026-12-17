@@ -60,7 +60,10 @@ main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
 .cqa-q{color:var(--sub);margin-bottom:3px}
 .cqa-a{color:var(--text)}
 .actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.act-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .go{font-size:13px;color:var(--accent);text-decoration:none;font-weight:600}
+.us-btn{font-size:12px;color:#2459a6;background:#eef5fc;padding:3px 8px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (prefers-color-scheme:dark){.us-btn{color:#9ac5ff;background:#202e40}}
 .fav{border:0;background:none;font-size:20px;cursor:pointer;color:var(--sub);padding:0 4px}
 .fav.on{color:#f4b400}
 mark{background:#ffe58a;color:#000;border-radius:2px}

@@ -136,3 +136,44 @@ sampleType.addEventListener("change", () => {
 });
 semenSection.addEventListener("input", compareSemenValues);
 compareSemenValues();
+
+// 초음파 소견 관련 용어에 의학 초음파 이미지 검색 링크 자동 추가
+const ULTRASOUND_QUERIES = [
+  ["자궁 용종", "endometrial polyp ultrasound 자궁 용종 초음파"],
+  ["기능성 난소 낭종", "simple ovarian cyst ultrasound 단순 난소 물혹 초음파"],
+  ["자궁내막종", "ovarian endometrioma ultrasound 초콜릿 낭종 초음파"],
+  ["기형종", "ovarian dermoid cyst ultrasound 난소 기형종 초음파"],
+  ["나보트 낭종", "nabothian cyst ultrasound 나보트 낭종 초음파"],
+  ["난관수종", "hydrosalpinx ultrasound 난관수종 초음파"],
+  ["물혹", "ovarian cyst ultrasound 난소 물혹 초음파"],
+  ["점막하 근종", "submucosal fibroid ultrasound 점막하 자궁근종 초음파"],
+  ["자궁근종", "uterine fibroid myoma ultrasound 자궁근종 초음파"],
+  ["자궁선근증", "adenomyosis ultrasound 자궁선근증 초음파"],
+  ["자궁내막증", "endometriosis endometrioma ultrasound 자궁내막증 초음파"],
+  ["자궁내막 유착", "asherman syndrome intrauterine adhesion ultrasound 자궁내막 유착 초음파"],
+  ["중격자궁", "septate uterus ultrasound 중격자궁 초음파"],
+  ["얇은 자궁내막", "endometrial thickness trilaminar ultrasound 자궁내막 초음파"],
+  ["다낭성난소증후군", "polycystic ovary pcos ultrasound 다낭성 난소 초음파"],
+  ["자궁외임신", "ectopic pregnancy ultrasound 자궁외임신 초음파"],
+  ["아기집", "gestational sac yolk sac ultrasound 아기집 난황 초음파"],
+  ["난황", "yolk sac early pregnancy ultrasound 난황 초음파"],
+  ["피고임", "subchorionic hematoma ultrasound 임신 피고임 초음파"],
+  ["난포", "ovarian follicle ultrasound 난포 초음파"],
+];
+
+document.querySelectorAll("tr[data-entry]").forEach((row) => {
+  const th = row.querySelector("th");
+  const lastTd = row.querySelector("td:last-child");
+  if (!th || !lastTd) return;
+  const term = th.textContent.trim();
+  const hit = ULTRASOUND_QUERIES.find(([k]) => term.includes(k));
+  if (!hit) return;
+  const link = document.createElement("a");
+  link.className = "us-link";
+  link.href = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(hit[1]);
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "🩻 초음파 사진 검색";
+  lastTd.appendChild(document.createElement("br"));
+  lastTd.appendChild(link);
+});
