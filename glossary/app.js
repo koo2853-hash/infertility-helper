@@ -137,7 +137,7 @@ sampleType.addEventListener("change", () => {
 semenSection.addEventListener("input", compareSemenValues);
 compareSemenValues();
 
-// 초음파 소견 관련 용어에 의학 초음파 이미지 검색 링크 자동 추가
+// 초음파 소견 관련 용어에 의학 초음파 이미지 검색 + 난임 영상 찾기 링크 자동 추가
 const ULTRASOUND_QUERIES = [
   ["자궁 용종", "endometrial polyp ultrasound 자궁 용종 초음파"],
   ["기능성 난소 낭종", "simple ovarian cyst ultrasound 단순 난소 물혹 초음파"],
@@ -155,25 +155,66 @@ const ULTRASOUND_QUERIES = [
   ["얇은 자궁내막", "endometrial thickness trilaminar ultrasound 자궁내막 초음파"],
   ["다낭성난소증후군", "polycystic ovary pcos ultrasound 다낭성 난소 초음파"],
   ["자궁외임신", "ectopic pregnancy ultrasound 자궁외임신 초음파"],
+  ["GS", "gestational sac ultrasound 아기집 초음파"],
+  ["YS", "yolk sac early pregnancy ultrasound 난황 초음파"],
+  ["CRL", "crown rump length early pregnancy ultrasound 태아 길이 초음파"],
+  ["EM", "endometrial thickness trilaminar ultrasound 자궁내막 두께 초음파"],
+  ["Fol", "ovarian follicle ultrasound 난포 초음파"],
+  ["SCH", "subchorionic hematoma ultrasound 임신 피고임 초음파"],
   ["아기집", "gestational sac yolk sac ultrasound 아기집 난황 초음파"],
   ["난황", "yolk sac early pregnancy ultrasound 난황 초음파"],
   ["피고임", "subchorionic hematoma ultrasound 임신 피고임 초음파"],
   ["난포", "ovarian follicle ultrasound 난포 초음파"],
 ];
 
+const VIDEO_QUERY_OVERRIDE = {
+  "GS": "아기집",
+  "YS": "난황",
+  "CRL": "아기집",
+  "FHR · BPM": "심장",
+  "GA": "주수",
+  "EDD": "예정일",
+  "EM · Endo": "자궁내막",
+  "Fol": "난포",
+  "Rt Ov · Lt Ov": "난소",
+  "SCH": "피고임",
+  "자궁 용종 = 자궁 폴립 (Polyp)": "용종",
+  "물혹 (낭종, Cyst)": "물혹",
+  "자궁근종 (Myoma)": "근종",
+};
+
 document.querySelectorAll("tr[data-entry]").forEach((row) => {
+  if (row.closest("#semen-reference")) return;
   const th = row.querySelector("th");
   const lastTd = row.querySelector("td:last-child");
   if (!th || !lastTd) return;
   const term = th.textContent.trim();
-  const hit = ULTRASOUND_QUERIES.find(([k]) => term.includes(k));
-  if (!hit) return;
-  const link = document.createElement("a");
-  link.className = "us-link";
-  link.href = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(hit[1]);
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = "🩻 초음파 사진 검색";
-  lastTd.appendChild(document.createElement("br"));
-  lastTd.appendChild(link);
+  const linksWrap = document.createElement("div");
+  linksWrap.className = "entry-links";
+
+  // 1. 필요 시 초음파 사진 구글 검색 링크
+  const usHit = ULTRASOUND_QUERIES.find(([k]) => term === k || term.includes(k));
+  if (usHit) {
+    const usLink = document.createElement("a");
+    usLink.className = "us-link";
+    usLink.href = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(usHit[1]);
+    usLink.target = "_blank";
+    usLink.rel = "noopener noreferrer";
+    usLink.textContent = "🩻 초음파 사진";
+    linksWrap.appendChild(usLink);
+  }
+
+  // 2. 난임 영상 찾기(/youtube/?q=...) 자동 연결
+  const vidQuery = VIDEO_QUERY_OVERRIDE[term] || term.replace(/\s*\([^)]*\)/g, "").split("·")[0].split("=")[0].trim();
+  if (vidQuery && vidQuery.length >= 2) {
+    const ytLink = document.createElement("a");
+    ytLink.className = "yt-link";
+    ytLink.href = "/youtube/?q=" + encodeURIComponent(vidQuery);
+    ytLink.textContent = "▶ 관련 영상 찾기";
+    linksWrap.appendChild(ytLink);
+  }
+
+  if (linksWrap.children.length) {
+    lastTd.appendChild(linksWrap);
+  }
 });
