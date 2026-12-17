@@ -242,6 +242,9 @@
     $("count").textContent = list.length + "건";
     $("empty").hidden = list.length > 0;
     $("more").hidden = list.length <= shown;
+    if (list.length > shown) {
+      $("more").textContent = "더 보기 (" + shown + " / " + list.length + "건)";
+    }
     $("list").innerHTML = list.slice(0, shown).map(function (it) {
       var meta = '<span class="kind k-' + it.kind + '">' + KIND_LABEL[it.kind] + "</span>" +
         "<span>" + esc(it.category) + "</span>";
